@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Happens When an SSL Certificate Expires (and How to Prevent It) | RenewalWatch</title>
+  <meta name="description" content="What visitors see when your SSL certificate expires, what else breaks, why it keeps happening even with auto-renewal, and how shorter certificate lifetimes change things.">
+  <link rel="canonical" href="https://www.renewalwatch.ca/blog/what-happens-when-ssl-certificate-expires">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RenewalWatch">
+  <meta property="og:url" content="https://www.renewalwatch.ca/blog/what-happens-when-ssl-certificate-expires">
+  <meta property="og:title" content="What Happens When an SSL Certificate Expires (and How to Prevent It) | RenewalWatch">
+  <meta property="og:description" content="What visitors see when your SSL certificate expires, what else breaks, why it keeps happening even with auto-renewal, and how shorter certificate lifetimes change things.">
+  <meta property="og:image" content="https://www.renewalwatch.ca/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What Happens When an SSL Certificate Expires?", "description": "What visitors see when your SSL certificate expires, what else breaks, why it keeps happening even with auto-renewal, and how shorter certificate lifetimes change things.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "mainEntityOfPage": "https://www.renewalwatch.ca/blog/what-happens-when-ssl-certificate-expires", "image": "https://www.renewalwatch.ca/assets/og-image.png", "author": {"@type": "Organization", "name": "RenewalWatch", "url": "https://www.renewalwatch.ca"}, "publisher": {"@type": "Organization", "name": "RenewalWatch", "logo": {"@type": "ImageObject", "url": "https://www.renewalwatch.ca/assets/icon-512.png"}}}</script>
+  
+</head>
+<body>
+<nav class="lp-nav">
+  <a class="logo" href="/"><span class="logo-mark">R</span>RenewalWatch</a>
+  <div class="lp-links"><a class="plain" href="/tools">Free tools</a><a class="plain" href="/blog">Blog</a>
+    <a class="btn" href="/app">Sign in</a><a class="btn primary" href="/app?signup=1">Start free</a></div>
+</nav>
+<main class="page">
+  <div class="breadcrumb"><a href="/blog">Blog</a></div>
+  <article class="article">
+    <h1>What Happens When an SSL Certificate Expires?</h1>
+    <p class="meta">By the RenewalWatch team · December 3, 2026</p>
+    <p>An SSL certificate (technically a TLS certificate) is what puts the padlock in the browser and lets your website use https. Every certificate has a hard expiry date. When that date passes, browsers stop trusting it immediately; there is no grace period.</p>
+<div class="callout">Want to know when yours expires? Use our free <a href="/tools/ssl-certificate-checker">SSL certificate expiry checker</a>.</div>
+<h2 id="what-visitors-see">What visitors see</h2>
+<p>Chrome, Edge, Safari and Firefox show a full-page warning along the lines of &quot;Your connection is not private&quot; with an error like NET::ERR_CERT_DATE_INVALID. Most visitors will leave. Those who click through see a &quot;Not secure&quot; label, which is not a great look for a business.</p>
+<h2 id="what-else-breaks">What else breaks</h2>
+<p>The website warning is the visible part. Behind it, other things can fail at the same time:</p>
+<ul><li><strong>Online forms, logins and checkouts</strong> stop working, because browsers and payment providers refuse insecure connections.</li><li><strong>APIs and integrations</strong> that talk to your site start returning errors. Apps, websites and other systems calling it will often fail without anyone noticing for a while.</li><li><strong>Email</strong> can be affected if the same certificate is used for your mail server.</li><li><strong>VPN, remote desktop gateways and firewalls</strong> that use their own certificates produce scary warnings or refuse to connect, often on a Monday morning.</li><li><strong>Search rankings</strong> can suffer if the problem lasts.</li></ul>
+<h2 id="why-it-keeps-happening-even-with-auto-renewal">Why it keeps happening, even with auto-renewal</h2>
+<p>Free certificates from Let&#x27;s Encrypt and certificates managed by hosting providers or Cloudflare renew automatically, and most of the time that works. When it doesn&#x27;t, it is usually because:</p>
+<ul><li>A <strong>DNS change</strong> or a move to a new host broke the validation step.</li><li>A <strong>firewall rule</strong> blocks the renewal check.</li><li>The certificate was renewed, but the <strong>new one was never installed</strong> on a second server, load balancer or appliance.</li><li>A paid certificate was tied to a <strong>credit card that expired</strong> or an employee who left.</li><li>Nobody knew a certificate existed on a particular device in the first place.</li></ul>
+<p>Automation failures are silent. That is why a second, independent check is worth having.</p>
+<h2 id="certificates-are-getting-shorter">Certificates are getting shorter</h2>
+<p>In 2025 the CA/Browser Forum, the group of browser makers and certificate authorities that sets the rules, approved a phased reduction of maximum certificate lifetimes:</p>
+<ul><li><strong>200 days</strong> from March 15, 2026</li><li><strong>100 days</strong> from March 15, 2027</li><li><strong>47 days</strong> from March 15, 2029</li></ul>
+<p>A certificate that used to be renewed once a year will soon need renewing roughly eight times a year. Anything still renewed by hand will need a better process, and anything automated will need monitoring.</p>
+<h2 id="how-to-prevent-it">How to prevent it</h2>
+<ol><li><strong>List every certificate</strong> you depend on: public websites, mail server, VPN, firewall admin pages, remote desktop gateway, NAS and any internal apps.</li><li><strong>Automate renewal</strong> wherever your platform supports it.</li><li><strong>Monitor independently.</strong> Check expiry dates from outside, not just in the tool that does the renewing.</li><li><strong>Send alerts to a shared mailbox</strong>, not to one person&#x27;s inbox.</li></ol>
+<p><a href="/">RenewalWatch</a> does steps 3 and 4 for you. Add each public site as an SSL item with automatic checking on, and it checks the live certificate every day and emails you 30 and 7 days before expiry. Internal certificates can be added with their date for reminders too. SSL and domain monitoring are part of Pro ($12/month); you can start with a free account.</p>
+  </article>
+  <div class="cta-box"><h2>Never miss an IT renewal</h2><p>RenewalWatch tracks warranties, licences, domains, certificates and contracts, and emails you before anything expires. Free for up to 25 hardware items. Pro ($12/month) adds software, domains, SSL certificates, contracts and more.</p>
+<a class="btn primary" href="/app?signup=1">Start free, no card needed</a></div>
+  <h2 style="margin-top:30px">More from the blog</h2>
+  <div class="post-list"><a class="post-card" href="/blog/it-asset-inventory-spreadsheet-template"><h2>Free IT Asset Inventory and Renewal Spreadsheet Template</h2><p>A ready-to-use Excel template with automatic days-left and status columns. What to track, how to set it up, and when a spreadsheet stops being enough.</p></a><a class="post-card" href="/blog/how-to-track-software-license-renewals"><h2>How to Track Software License Renewals Without Getting Surprised</h2><p>Where software renewals hide, what to record for each one, and a simple monthly routine that stops surprise charges and lapsed licenses.</p></a><a class="post-card" href="/blog/laptop-replacement-cycle-small-business"><h2>How Often Should a Small Business Replace Laptops?</h2><p>Typical lifespans, the signs a laptop is costing more than it saves, how warranty timing fits in, and how to budget so replacements are not a surprise.</p></a></div>
+</main>
+<footer class="site-footer">
+  © <span id="yr"></span> RenewalWatch · Made in Canada 🇨🇦 · <a href="/tools">Free tools</a> · <a href="/blog">Blog</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+</footer>
+<script type="module">
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  fetch('/api/config').then(r => r.json()).then(async c => {
+    if (!c.gaMeasurementId) return;
+    const ga = await import('/assets/analytics.js');
+    ga.initAnalytics(c.gaMeasurementId);
+    window.rwTrack = ga.track;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a.btn, a.post-card, .cta-box a');
+      if (a) ga.track('site_click', { label: (a.textContent || '').trim().slice(0, 60), page: location.pathname });
+    });
+  }).catch(() => {});
+</script>
+</body>
+</html>

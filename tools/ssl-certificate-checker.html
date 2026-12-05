@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free SSL Certificate Expiry Checker | RenewalWatch</title>
+  <meta name="description" content="Check when any website&#x27;s SSL/TLS certificate expires. Enter a domain to see the expiry date, days left and issuer. Free, no sign-up.">
+  <link rel="canonical" href="https://www.renewalwatch.ca/tools/ssl-certificate-checker">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RenewalWatch">
+  <meta property="og:url" content="https://www.renewalwatch.ca/tools/ssl-certificate-checker">
+  <meta property="og:title" content="Free SSL Certificate Expiry Checker | RenewalWatch">
+  <meta property="og:description" content="Check when any website&#x27;s SSL/TLS certificate expires. Enter a domain to see the expiry date, days left and issuer. Free, no sign-up.">
+  <meta property="og:image" content="https://www.renewalwatch.ca/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "SSL Certificate Expiry Checker", "url": "https://www.renewalwatch.ca/tools/ssl-certificate-checker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "description": "Check when any website's SSL/TLS certificate expires. Enter a domain to see the expiry date, days left and issuer. Free, no sign-up."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can check as many sites as you like, within a small per-minute limit to prevent abuse."}}, {"@type": "Question", "name": "Do you store the sites I check?", "acceptedAnswer": {"@type": "Answer", "text": "No. Results are cached for a short time so repeat checks are fast, and nothing is tied to you."}}, {"@type": "Question", "name": "Can it check internal or private servers?", "acceptedAnswer": {"@type": "Answer", "text": "No. It can only reach public websites on port 443. For internal certificates, add them to RenewalWatch with their expiry date and you will get reminders."}}, {"@type": "Question", "name": "Can I get alerts instead of checking manually?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with RenewalWatch Pro ($12/month). Add the site as an SSL certificate item with automatic checking turned on. It is checked every day and you are emailed 30 and 7 days before it expires."}}]}]</script>
+  <style>.faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0}.faq summary{font-weight:600;cursor:pointer}.faq p{margin:8px 0 0;line-height:1.6}</style>
+</head>
+<body>
+<nav class="lp-nav">
+  <a class="logo" href="/"><span class="logo-mark">R</span>RenewalWatch</a>
+  <div class="lp-links"><a class="plain" href="/tools">Free tools</a><a class="plain" href="/blog">Blog</a>
+    <a class="btn" href="/app">Sign in</a><a class="btn primary" href="/app?signup=1">Start free</a></div>
+</nav>
+<main class="page">
+  <div class="breadcrumb"><a href="/tools">Free tools</a> / SSL Certificate Expiry Checker</div>
+  <h1>SSL Certificate Expiry Checker</h1>
+  <p class="lead">Enter a website to see exactly when its SSL certificate expires, how many days are left and who issued it.</p>
+  <div class="tool-box">
+    <form id="check-form" class="tool-row" autocomplete="off">
+      <input name="host" type="text" inputmode="url" placeholder="example.com" aria-label="Domain name" required maxlength="253" autocapitalize="off" spellcheck="false">
+      <button class="btn primary" type="submit">Check</button>
+    </form>
+    <div id="result" class="result" aria-live="polite"></div>
+  </div>
+  <article class="article"><h2 id="what-this-checks">What this checks</h2>
+<p>We connect to the site on port 443, read the certificate it presents and report the expiry date (the &quot;not after&quot; date) and the issuing authority. It is the same certificate a visitor&#x27;s browser sees.</p>
+<h2 id="why-it-matters-more-every-year">Why it matters more every year</h2>
+<p>Certificate lifetimes are shrinking. Under rules adopted by the CA/Browser Forum, the maximum lifetime for public certificates dropped to 200 days in March 2026, and is scheduled to fall to 100 days in March 2027 and 47 days in March 2029. Certificates that used to be renewed once a year now need attention several times a year.</p>
+<p>If a renewal is missed, visitors get a full-page browser warning, online forms and payments stop working, and email or VPN services that use the same certificate can fail too. See <a href="/blog/what-happens-when-ssl-certificate-expires">what happens when an SSL certificate expires</a>.</p>
+<h2 id="tips">Tips</h2>
+<ul><li>Check the exact name people use, for example www.example.com as well as example.com, since they can have different certificates.</li><li>Auto-renewal (Let&#x27;s Encrypt, cPanel, Cloudflare) usually works, until a DNS change or a firewall rule quietly breaks it. A second, independent check costs nothing.</li><li>Internal certificates on firewalls, printers, NAS boxes and remote desktop gateways are just as likely to expire. Track those too.</li></ul></article>
+  <h2 style="margin-top:1.8em">Questions</h2>
+  <div class="faq"><details><summary>Is this free?</summary><p>Yes. You can check as many sites as you like, within a small per-minute limit to prevent abuse.</p></details><details><summary>Do you store the sites I check?</summary><p>No. Results are cached for a short time so repeat checks are fast, and nothing is tied to you.</p></details><details><summary>Can it check internal or private servers?</summary><p>No. It can only reach public websites on port 443. For internal certificates, add them to RenewalWatch with their expiry date and you will get reminders.</p></details><details><summary>Can I get alerts instead of checking manually?</summary><p>Yes, with RenewalWatch Pro ($12/month). Add the site as an SSL certificate item with automatic checking turned on. It is checked every day and you are emailed 30 and 7 days before it expires.</p></details></div>
+  <div class="cta-box"><h2>Stop checking by hand</h2><p>Add your domains and certificates to RenewalWatch Pro. It checks them every day and emails you before anything expires. Start with a free account and upgrade when you are ready.</p>
+<a class="btn primary" href="/app?signup=1">Start free, no card needed</a></div>
+</main><script>
+(function(){
+  var TYPE = 'ssl';
+  var f = document.getElementById('check-form'), box = document.getElementById('result'), btn = f.querySelector('button');
+  var q = new URLSearchParams(location.search).get('host');
+  if (q) { f.host.value = q; setTimeout(function(){ f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit')); }, 0); }
+  function show(cls, html){ box.className = 'result show ' + cls; box.innerHTML = html; }
+  function fmt(d){ var p = d.split('-'); return new Date(+p[0], +p[1]-1, +p[2]).toLocaleDateString('en-CA', { year:'numeric', month:'long', day:'numeric' }); }
+  function e(t){ var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var host = f.host.value.trim(); if (!host) return;
+    btn.disabled = true; btn.textContent = 'Checking...';
+    show('', '<p class="muted">Looking that up...</p>');
+    fetch('/api/public-check?type=' + TYPE + '&host=' + encodeURIComponent(host))
+      .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+      .then(function(res){
+        var j = res.j;
+        if (!res.ok) { show('err', '<strong>Could not check that.</strong><p>' + e(j.error || 'Please try again.') + '</p>'); return; }
+        var d = j.daysLeft, cls = d < 0 ? 'bad' : d <= 30 ? 'warn' : 'ok';
+        var head = d < 0 ? 'Expired ' + Math.abs(d) + ' day' + (Math.abs(d) === 1 ? '' : 's') + ' ago' : d === 0 ? 'Expires today' : d + ' day' + (d === 1 ? '' : 's') + ' left';
+        var html = '<div class="muted small">' + e(j.host) + '</div><div class="big">' + head + '</div>' +
+          '<p style="margin:4px 0 0">Certificate expires <strong>' + fmt(j.date) + '</strong>' + (j.issuer ? ' &middot; Issued by ' + e(j.issuer) : '') + '</p>' +
+          '<p style="margin:14px 0 0"><a class="btn primary" href="/app?signup=1">Get alerts before it expires</a></p>' +
+          '<p class="small muted" style="margin:8px 0 0">RenewalWatch Pro rechecks it every day and emails you 30 and 7 days before. Start with a free account and upgrade anytime.</p>';
+        show(cls, html);
+        if (window.rwTrack) window.rwTrack('tool_check', { tool: TYPE, result: cls });
+        history.replaceState(null, '', location.pathname + '?host=' + encodeURIComponent(j.host));
+      })
+      .catch(function(){ show('err', '<strong>Network error.</strong><p>Please try again in a moment.</p>'); })
+      .finally(function(){ btn.disabled = false; btn.textContent = 'Check'; });
+  });
+})();
+</script>
+<footer class="site-footer">
+  © <span id="yr"></span> RenewalWatch · Made in Canada 🇨🇦 · <a href="/tools">Free tools</a> · <a href="/blog">Blog</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+</footer>
+<script type="module">
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  fetch('/api/config').then(r => r.json()).then(async c => {
+    if (!c.gaMeasurementId) return;
+    const ga = await import('/assets/analytics.js');
+    ga.initAnalytics(c.gaMeasurementId);
+    window.rwTrack = ga.track;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a.btn, a.post-card, .cta-box a');
+      if (a) ga.track('site_click', { label: (a.textContent || '').trim().slice(0, 60), page: location.pathname });
+    });
+  }).catch(() => {});
+</script>
+</body>
+</html>

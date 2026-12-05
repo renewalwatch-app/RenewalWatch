@@ -105,7 +105,7 @@ async function boot() {
     const prevUser = state.session?.user?.id;
     state.session = session;
     if (event === 'PASSWORD_RECOVERY' || (state.recovery && session)) { state.recovery = true; return renderRecovery(); }
-    if (event === 'SIGNED_OUT' || !session) { resetData(); return renderAuth(); }
+    if (event === 'SIGNED_OUT' || !session) { resetData(); return renderAuth(new URLSearchParams(location.search).has('signup') ? 'signup' : 'signin'); }
     if (event === 'INITIAL_SESSION' || (event === 'SIGNED_IN' && session.user.id !== prevUser)) {
       setTimeout(loadAll, 0); // don't call Supabase inside this callback
     }
@@ -1170,7 +1170,9 @@ export function parseCsv(text) {
 
 export function csvRowsToItems(rows, wsId) {
   const [header, ...data] = rows;
-  const h = header.map(x => x.trim().toLowerCase().replace(/\s+/g, '_'));
+  // Also accept the column names used in the free spreadsheet template on the blog.
+  const ALIAS = { item_name: 'name', 'serial_or_reference': 'serial', 'renewal_or_expiry_date': 'expiry_date', billing: 'billing_cycle' };
+  const h = header.map(x => x.trim().toLowerCase().replace(/\s+/g, '_')).map(k => ALIAS[k] || k);
   const byLabel = Object.fromEntries(CATEGORIES.map(c => [c.label.toLowerCase(), c.id]));
   const date = v => /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null;
   const num = v => v === '' || isNaN(Number(v.replace(/[$,]/g, ''))) ? null : Number(v.replace(/[$,]/g, ''));

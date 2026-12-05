@@ -37,6 +37,9 @@
     .lp-nav { max-width: 1100px; margin: auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
     .lp-nav .logo { color: var(--ink); }
     .lp-nav .logo-mark { color: #fff; }
+    .lp-nav { flex-wrap: wrap; gap: 10px; } .lp-links { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .lp-links a.plain { color: var(--ink); text-decoration: none; font-weight: 600; padding: 8px 10px; border-radius: 8px; }
+    .lp-links a.plain:hover { background: var(--gray-soft); }
     .hero { max-width: 1100px; margin: auto; padding: 50px 20px 40px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
     .hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); letter-spacing: -.02em; }
     .hero p.lead { font-size: 1.15rem; color: #334155; max-width: 34em; }
@@ -71,14 +74,14 @@
 <body>
   <nav class="lp-nav">
     <a class="logo" href="/"><span class="logo-mark">R</span>RenewalWatch</a>
-    <div class="chip-row"><a class="btn" href="/app">Sign in</a><a class="btn primary" href="/app">Start free</a></div>
+    <div class="chip-row lp-links"><a class="plain" href="/tools">Free tools</a><a class="plain" href="/blog">Blog</a><a class="btn" href="/app">Sign in</a><a class="btn primary" href="/app?signup=1">Start free</a></div>
   </nav>
 
   <header class="hero">
     <div>
       <h1>Never get surprised by an IT renewal again.</h1>
       <p class="lead">Warranties, servers, software licenses, domains, SSL certificates and vendor contracts in one place. RenewalWatch emails you before anything expires, so nothing lapses and nothing auto-renews without a second look.</p>
-      <div class="ctas"><a class="btn primary" href="/app">Start free, no card needed</a><a class="btn" href="#pricing">See pricing</a></div>
+      <div class="ctas"><a class="btn primary" href="/app?signup=1">Start free, no card needed</a><a class="btn" href="#pricing">See pricing</a></div>
       <p class="small muted" style="margin-top:12px">Built for the one-person IT department, office managers and small MSPs.</p>
     </div>
     <div class="mock" aria-hidden="true">
@@ -123,7 +126,7 @@
           <li>Email reminders 30 and 7 days before</li>
           <li>Dashboard and CSV export</li>
         </ul>
-        <a class="btn" href="/app" style="width:100%;justify-content:center">Start free</a>
+        <a class="btn" href="/app?signup=1" style="width:100%;justify-content:center">Start free</a>
       </div>
       <div class="price-card pro">
         <h3>Pro</h3><div class="price"><span id="price-label">$12/month</span></div>
@@ -145,7 +148,7 @@
           <li>People view and offboarding checklists</li>
           <li>CSV import from your existing spreadsheet</li>
         </ul>
-        <a class="btn primary" href="/app" style="width:100%;justify-content:center">Start free, upgrade anytime</a>
+        <a class="btn primary" href="/app?signup=1" style="width:100%;justify-content:center">Start free, upgrade anytime</a>
       </div>
     </div>
   </section>
@@ -160,7 +163,7 @@
   </section>
 
   <footer>
-    © <span id="yr"></span> RenewalWatch · Made in Canada 🇨🇦 · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+    © <span id="yr"></span> RenewalWatch · Made in Canada 🇨🇦 · <a href="/tools">Free tools</a> · <a href="/blog">Blog</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
   </footer>
   <script>
     if (/access_token|type=recovery|error_description/.test(location.hash)) location.replace('/app' + location.hash);

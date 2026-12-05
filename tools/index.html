@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free IT Tools: SSL &amp; Domain Expiry Checkers | RenewalWatch</title>
+  <meta name="description" content="Free tools for IT admins and small businesses: check SSL certificate expiry and domain expiry dates instantly.">
+  <link rel="canonical" href="https://www.renewalwatch.ca/tools">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RenewalWatch">
+  <meta property="og:url" content="https://www.renewalwatch.ca/tools">
+  <meta property="og:title" content="Free IT Tools: SSL &amp; Domain Expiry Checkers | RenewalWatch">
+  <meta property="og:description" content="Free tools for IT admins and small businesses: check SSL certificate expiry and domain expiry dates instantly.">
+  <meta property="og:image" content="https://www.renewalwatch.ca/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  
+  
+</head>
+<body>
+<nav class="lp-nav">
+  <a class="logo" href="/"><span class="logo-mark">R</span>RenewalWatch</a>
+  <div class="lp-links"><a class="plain" href="/tools">Free tools</a><a class="plain" href="/blog">Blog</a>
+    <a class="btn" href="/app">Sign in</a><a class="btn primary" href="/app?signup=1">Start free</a></div>
+</nav>
+<main class="page">
+  <h1>Free IT tools</h1>
+  <p class="lead">Quick checks for the things that expire and take your business offline. No sign-up needed.</p>
+  <div class="tools-grid">
+    <a class="post-card" href="/tools/ssl-certificate-checker"><h2>SSL Certificate Expiry Checker</h2><p>See when a website's certificate expires, how many days are left and who issued it.</p></a>
+    <a class="post-card" href="/tools/domain-expiry-checker"><h2>Domain Expiry Checker</h2><p>Look up the registration expiry date for .ca, .com and most other domains.</p></a>
+    <a class="post-card" href="/blog/it-asset-inventory-spreadsheet-template"><h2>IT Asset and Renewal Spreadsheet</h2><p>A free Excel template with days-left and status columns that update automatically.</p></a>
+    <a class="post-card" href="/blog/it-offboarding-checklist"><h2>IT Offboarding Checklist</h2><p>A printable checklist for when an employee leaves: accounts, devices, licenses and access.</p></a>
+  </div>
+<div class="cta-box"><h2>Want reminders instead of manual checks?</h2><p>RenewalWatch tracks warranties, licences, domains, certificates and contracts, and emails you before anything expires. Free for up to 25 hardware items. Pro ($12/month) adds software, domains, SSL certificates, contracts and more.</p>
+<a class="btn primary" href="/app?signup=1">Start free, no card needed</a></div></main>
+<footer class="site-footer">
+  © <span id="yr"></span> RenewalWatch · Made in Canada 🇨🇦 · <a href="/tools">Free tools</a> · <a href="/blog">Blog</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+</footer>
+<script type="module">
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  fetch('/api/config').then(r => r.json()).then(async c => {
+    if (!c.gaMeasurementId) return;
+    const ga = await import('/assets/analytics.js');
+    ga.initAnalytics(c.gaMeasurementId);
+    window.rwTrack = ga.track;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a.btn, a.post-card, .cta-box a');
+      if (a) ga.track('site_click', { label: (a.textContent || '').trim().slice(0, 60), page: location.pathname });
+    });
+  }).catch(() => {});
+</script>
+</body>
+</html>
