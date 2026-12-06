@@ -157,7 +157,9 @@ async function submitAuth(form) {
       if (error) throw error;
       track('login', { method: 'email' });
     } else if (tab === 'signup') {
-      const { data, error } = await state.sb.auth.signUp({ email, password, options: { emailRedirectTo: `${location.origin}/app` } });
+      let source = {}; try { source = JSON.parse(localStorage.getItem('rw_src') || '{}'); } catch {}
+      if (!source.landing) source = { ref: document.referrer && !document.referrer.includes(location.host) ? document.referrer.slice(0, 200) : '', landing: '/app' };
+      const { data, error } = await state.sb.auth.signUp({ email, password, options: { emailRedirectTo: `${location.origin}/app`, data: { source } } });
       if (error) throw error;
       track('sign_up', { method: 'email' });
       if (!data.session) renderAuth('signin', 'Check your email for a confirmation link, then sign in.');

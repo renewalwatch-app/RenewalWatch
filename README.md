@@ -131,3 +131,6 @@ The Pro plan adds:
 5. `api/stripe-webhook.js`: switches workspaces to Pro or Free
 6. `api/cron-reminders.js`: the daily reminder emails
 7. `supabase/schema.sql`: tables, security rules and free-plan limits
+
+## Sign-up notifications and user list (added Dec 2026)
+Run supabase/upgrade-2026-12-signups.sql once in the Supabase SQL Editor. Every new sign-up is saved to the `signups` table and emailed to support@renewalwatch.ca (change with the optional ADMIN_EMAIL environment variable in Vercel). See all users in Table Editor under `admin_users`. If an instant email ever fails, the daily 6 a.m. job sends it.

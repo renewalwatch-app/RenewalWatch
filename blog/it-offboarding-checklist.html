@@ -60,6 +60,7 @@
 </footer>
 <script type="module">
   document.getElementById('yr').textContent = new Date().getFullYear();
+  try { if (!localStorage.getItem('rw_src')) { const q = new URLSearchParams(location.search); const r = document.referrer; localStorage.setItem('rw_src', JSON.stringify({ ref: r && !r.includes(location.host) ? r.slice(0, 200) : '', landing: location.pathname, utm: [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join(' / ') })); } } catch (e) {}
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
   fetch('/api/config').then(r => r.json()).then(async c => {
     if (!c.gaMeasurementId) return;

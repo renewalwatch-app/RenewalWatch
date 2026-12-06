@@ -1,6 +1,7 @@
 import { CAT, EXTRA_REMINDER_DATES } from '../assets/categories.js';
 import { env, json, supabase, fetchAll } from './_lib.js';
 import { checkTarget, lookup } from './_expiry.js';
+import { sendPendingSignups } from './_signup.js';
 
 // Runs once a day (see vercel.json). Emails each workspace a digest of upcoming renewals.
 export async function GET(request) {
@@ -30,7 +31,9 @@ export async function GET(request) {
       results.push({ workspace: d.workspaceId, error: String(err.message || err) });
     }
   }
-  return json({ today, checks, digests: results.length, results });
+  let signupEmails = 0;
+  try { signupEmails = await sendPendingSignups(); } catch (err) { console.error(err); }
+  return json({ today, checks, signupEmails, digests: results.length, results });
 }
 
 // Pure function so it can be tested without a database.
