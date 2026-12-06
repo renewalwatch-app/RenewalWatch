@@ -1,4 +1,4 @@
-import { CATEGORIES, CAT, GROUPS, FREE_ITEM_LIMIT, isFreeCategory, STATUSES, BILLING, EXTRA_REMINDER_DATES } from './categories.js';
+import { CATEGORIES, CAT, GROUPS, FREE_ITEM_LIMIT, FREE_MONITOR_CATS, FREE_MONITOR_LIMIT, isFreeCategory, STATUSES, BILLING, EXTRA_REMINDER_DATES } from './categories.js';
 import { qrSvg } from './qrcode.js';
 import { initAnalytics, track, trackPage } from './analytics.js';
 
@@ -58,8 +58,9 @@ function toast(msg, isErr = false) {
 function friendlyError(err) {
   const m = err?.message || String(err);
   if (m.includes('FREE_LIMIT')) return `The free plan holds up to ${FREE_ITEM_LIMIT} items. Upgrade to Pro for unlimited items.`;
+  if (m.includes('FREE_MONITOR_LIMIT')) return `The free plan includes ${FREE_MONITOR_LIMIT} domains or SSL certificates. Upgrade to Pro to monitor as many as you like.`;
   if (m.includes('PRO_CATEGORY')) return 'That category is part of Pro. Upgrade to track servers, software, domains, contracts and more.';
-  if (m.includes('PRO_SETTING')) return 'Custom reminder schedules are part of Pro.';
+  if (m.includes('PRO_SETTING')) return 'That setting is part of Pro.';
   return m;
 }
 
@@ -133,6 +134,10 @@ function renderAuth(tab = 'signin', message = '', isErr = false) {
       <button data-action="auth-tab" data-tab="signup" class="${tab === 'signup' ? 'active' : ''}">Create account</button>
     </div>
     ${message ? `<div class="msg ${isErr ? 'err' : 'ok'}">${esc(message)}</div>` : ''}
+    ${tab !== 'forgot' ? `<button type="button" class="btn google-btn" data-action="google-signin">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        ${tab === 'signup' ? 'Sign up with Google' : 'Continue with Google'}</button>
+      <div class="or-line"><span>or use email</span></div>` : ''}
     <form id="auth-form" data-tab="${tab}">
       <div class="field"><label>Work email</label><input name="email" type="email" required autocomplete="email"></div>
       ${tab !== 'forgot' ? `<div class="field"><label>Password</label><input name="password" type="password" required minlength="8" autocomplete="${tab === 'signup' ? 'new-password' : 'current-password'}"></div>` : ''}
@@ -195,6 +200,7 @@ async function loadAll() {
   await loadWorkspace();
   route();
   handleUpgradeReturn();
+  handleM365Return();
 }
 
 async function loadWorkspace() {
@@ -577,9 +583,12 @@ function openItemModal(item = null) {
   const pro = isPro();
   const people = [...canonicalNames('assigned_to').values()].sort();
   const locations = [...canonicalNames('location').values()].sort();
+  const monitorsLeft = Math.max(0, FREE_MONITOR_LIMIT - state.items.filter(i => FREE_MONITOR_CATS.includes(i.category)).length);
   const catOptions = GROUPS.map(g => `<optgroup label="${esc(g)}">${CATEGORIES.filter(c => c.group === g).map(c => {
-    const locked = !pro && !isFreeCategory(c.id) && c.id !== it.category;
-    return `<option value="${c.id}" ${c.id === it.category ? 'selected' : ''} ${locked ? 'disabled' : ''}>${esc(c.label)}${!isFreeCategory(c.id) && !pro ? ' (Pro)' : ''}</option>`;
+    const monitor = FREE_MONITOR_CATS.includes(c.id);
+    const locked = !pro && !isFreeCategory(c.id) && c.id !== it.category && !(monitor && monitorsLeft > 0);
+    const tag = pro || isFreeCategory(c.id) ? '' : monitor ? ` (${monitorsLeft} of ${FREE_MONITOR_LIMIT} free left)` : ' (Pro)';
+    return `<option value="${c.id}" ${c.id === it.category ? 'selected' : ''} ${locked ? 'disabled' : ''}>${esc(c.label)}${tag}</option>`;
   }).join('')}</optgroup>`).join('');
   const cat = CAT[it.category] || CAT.other_hw;
   const v = k => esc(it[k] ?? '');
@@ -594,7 +603,7 @@ function openItemModal(item = null) {
         <div class="field"><label>Item name *</label><input name="name" required maxlength="200" value="${v('name')}" placeholder="${esc(namePlaceholder(it.category))}"></div>
       </div>
       <p class="small muted" style="margin:-6px 0 10px">The name you'll recognize this item by. The person who uses it goes in <strong>Assigned to</strong>.</p>
-      ${!pro ? '<p class="small muted" style="margin-top:-4px">Servers, network gear, software, SaaS, domains, SSL, contracts and recurring tasks are part of Pro.</p>' : ''}
+      ${!pro ? `<p class="small muted" style="margin-top:-4px">The free plan includes ${FREE_MONITOR_LIMIT} domains or SSL certificates with daily automatic checks. Servers, network gear, software, SaaS, contracts and recurring tasks are part of Pro.</p>` : ''}
       <div class="grid3">
         <div class="field"><label>Vendor / manufacturer</label><input name="vendor" value="${v('vendor')}"></div>
         <div class="field"><label>Model / product</label><input name="model" value="${v('model')}"></div>
@@ -1031,6 +1040,8 @@ function viewSettings() {
         <p class="small muted">They'll join this workspace when they create an account or sign in with that email.</p>`
         : !pro ? '<p class="small muted">Adding team members is part of Pro.</p>' : ''}
     </div>
+    ${m365Card(pro, owner)}
+    ${chatCard(pro, owner)}
     ${installCard()}
     ${calendarCard(pro, owner)}
     <div class="card"><h2>Import and export</h2>
@@ -1040,6 +1051,75 @@ function viewSettings() {
       ${pro ? '' : '<p class="small muted" style="margin-top:8px">Importing from a spreadsheet is part of Pro.</p>'}
     </div>
     <div class="card"><h2>Account</h2><p>Signed in as <strong>${esc(me()?.email)}</strong></p><button class="btn" data-action="signout">Sign out</button></div>`;
+}
+
+function m365Card(pro, owner) {
+  if (!state.cfg?.m365Enabled) return '';  // hidden until the Microsoft app is set up in Vercel
+  const intro = '<p class="small muted">Connect your Microsoft 365 tenant and RenewalWatch adds each paid licence as a SaaS item, with seats purchased, seats in use and the renewal date. It updates every day, so unused seats show up on the dashboard before you renew. Access is read-only: licence information only, never email, files or users.</p>';
+  if (!pro) return `<div class="card"><h2>Microsoft 365</h2>${intro}<p class="small muted" style="margin:0">Part of Pro.</p></div>`;
+  const ws = state.ws;
+  if (!('m365_tenant_id' in ws)) return '<div class="card"><h2>Microsoft 365</h2><p class="small muted">This feature needs a quick database update. Run the latest upgrade script in Supabase.</p></div>';
+  if (!ws.m365_tenant_id) return `<div class="card"><h2>Microsoft 365</h2>${intro}
+    ${owner ? `<button class="btn primary" data-action="m365-connect">Connect Microsoft 365</button>
+      <p class="small muted" style="margin:8px 0 0">You'll sign in with a Microsoft 365 global admin account and approve read-only access.</p>`
+      : '<p class="small muted" style="margin:0">Ask the workspace owner to connect it.</p>'}</div>`;
+  const synced = ws.m365_last_sync ? new Date(ws.m365_last_sync).toLocaleString('en-CA', { dateStyle: 'medium', timeStyle: 'short' }) : 'not yet';
+  const count = state.items.filter(i => i.details?.m365_sku_id).length;
+  return `<div class="card"><h2>Microsoft 365 <span class="badge b-green">Connected</span></h2>
+    <p class="small muted">${count} licence type${count === 1 ? '' : 's'} synced · Last sync ${esc(synced)} · Syncs again every morning</p>
+    ${ws.m365_error ? `<p class="small"><span class="badge b-red">Last sync failed</span> ${esc(ws.m365_error)}</p>` : ''}
+    <div class="chip-row"><button class="btn" data-action="m365-sync">Sync now</button>
+      ${owner ? '<button class="btn danger" data-action="m365-disconnect">Disconnect</button>' : ''}</div>
+    <p class="small muted" style="margin:10px 0 0">Synced items keep any name, cost or notes you add. Disconnecting stops updates and keeps the items.</p></div>`;
+}
+
+function chatCard(pro, owner) {
+  const intro = '<p class="small muted">Post the renewal digest to a Microsoft Teams or Slack channel on the same days as your reminder emails.</p>';
+  if (!pro) return `<div class="card"><h2>Teams and Slack alerts</h2>${intro}<p class="small muted" style="margin:0">Part of Pro.</p></div>`;
+  if (!('chat_webhook' in state.ws)) return '<div class="card"><h2>Teams and Slack alerts</h2><p class="small muted">This feature needs a quick database update. Run the latest upgrade script in Supabase.</p></div>';
+  const cur = state.ws.chat_webhook || '';
+  return `<div class="card"><h2>Teams and Slack alerts ${cur ? '<span class="badge b-green">On</span>' : ''}</h2>${intro}
+    ${owner ? `<form id="chat-form" class="chip-row"><input name="url" type="url" value="${esc(cur)}" placeholder="Paste the Teams or Slack webhook link" style="flex:1;min-width:240px">
+      <button class="btn">Save</button></form>
+      ${cur ? '<div class="chip-row" style="margin-top:10px"><button class="btn" data-action="chat-test">Send test message</button><button class="btn danger" data-action="chat-remove">Turn off</button></div>' : ''}`
+      : `<p class="small muted">${cur ? 'Alerts are on.' : 'Alerts are off.'} Only the owner can change this.</p>`}
+    <details style="margin-top:12px"><summary class="small" style="cursor:pointer;font-weight:600">How to get the link</summary>
+      <p class="small" style="line-height:1.7;margin:8px 0 0"><strong>Microsoft Teams:</strong> in the channel, click ⋯ (More options), then Workflows. Choose
+      "Post to a channel when a webhook request is received", give it a name, pick the team and channel, and click Add workflow. Copy the link it shows.<br>
+      <strong>Slack:</strong> go to api.slack.com/apps, Create New App, From scratch. Open Incoming Webhooks, turn it on, click Add New Webhook,
+      pick the channel and copy the link (it starts with https://hooks.slack.com/).</p></details>
+    <p class="small muted" style="margin:10px 0 0">Anyone with this link can post to that channel, so keep it private.</p></div>`;
+}
+
+async function apiPost(path, body) {
+  const { data: { session } } = await state.sb.auth.getSession();
+  const res = await fetch(path, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${session?.access_token || ''}` },
+    body: JSON.stringify(body),
+  });
+  const out = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(out.error || 'Something went wrong. Try again in a minute.');
+  return out;
+}
+
+async function saveChat(form) {
+  const url = form.url.value.trim();
+  const ok = /^https:\/\/(hooks\.slack\.com\/|[a-z0-9.-]+\.(logic\.azure\.com|powerplatform\.com|webhook\.office\.com)(:443)?\/)/i.test(url);
+  if (url && !ok) return toast('That doesn\'t look like a Teams Workflows or Slack webhook link. See "How to get the link".', true);
+  const { error } = await state.sb.from('workspaces').update({ chat_webhook: url || null }).eq('id', state.ws.id);
+  if (error) return toast(friendlyError(error), true);
+  await refreshWorkspaceRow(); render();
+  toast(url ? 'Saved. Click "Send test message" to check it.' : 'Alerts turned off');
+}
+
+function handleM365Return() {
+  const params = new URLSearchParams(location.search);
+  const st = params.get('m365');
+  if (!st) return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  if (st === 'ok') { track('m365_connected'); toast(`Microsoft 365 connected. ${params.get('msg') || ''}`); }
+  else toast(`Microsoft 365 wasn't connected: ${params.get('msg') || 'please try again.'}`, true);
 }
 
 function installCard() {
@@ -1223,7 +1303,7 @@ async function importCsv(file) {
 // ---------------- events ----------------
 // Button clicks reported to Google Analytics (action name only, never what was typed).
 const TRACKED_ACTIONS = ['new-item', 'edit-item', 'renew', 'upgrade', 'manage-billing', 'export-csv', 'csv-template', 'offboard',
-  'print-label', 'print-labels', 'check-now', 'copy-cal', 'reset-cal', 'install-app', 'open-file', 'toggle-person', 'signout'];
+  'print-label', 'print-labels', 'check-now', 'copy-cal', 'reset-cal', 'install-app', 'open-file', 'toggle-person', 'signout', 'm365-connect', 'm365-sync', 'chat-test'];
 // Only close a form when the press both starts and ends on the dark background.
 // (Selecting text in a field and letting go outside the form used to close it.)
 let pressedOnBackdrop = false;
@@ -1265,6 +1345,44 @@ document.addEventListener('click', async e => {
       try { await navigator.clipboard.writeText(input.value); } catch { input.select(); document.execCommand('copy'); }
       return toast('Calendar link copied');
     }
+    case 'chat-test': {
+      el.disabled = true;
+      try { await apiPost('/api/chat-test', { workspaceId: state.ws.id }); toast('Test message sent. Check the channel.'); }
+      catch (err) { toast(err.message, true); }
+      el.disabled = false; return;
+    }
+    case 'chat-remove': {
+      const { error } = await state.sb.from('workspaces').update({ chat_webhook: null }).eq('id', state.ws.id);
+      if (error) return toast(friendlyError(error), true);
+      await refreshWorkspaceRow(); render(); return toast('Alerts turned off');
+    }
+    case 'm365-connect': {
+      el.disabled = true;
+      try { const { url } = await apiPost('/api/m365', { action: 'start', workspaceId: state.ws.id }); location.href = url; }
+      catch (err) { toast(err.message, true); el.disabled = false; }
+      return;
+    }
+    case 'm365-sync': {
+      el.disabled = true; el.textContent = 'Syncing…';
+      try {
+        const r = await apiPost('/api/m365', { action: 'sync', workspaceId: state.ws.id });
+        state.items = await fetchAllItems(state.ws.id); await refreshWorkspaceRow(); render();
+        toast(`Synced ${r.licences} licence type${r.licences === 1 ? '' : 's'}${r.added ? `, ${r.added} new` : ''}`);
+      } catch (err) { await refreshWorkspaceRow(); render(); toast(err.message, true); }
+      return;
+    }
+    case 'm365-disconnect': {
+      if (!confirm('Disconnect Microsoft 365? Synced items stay, but stop updating.\n\nTo remove RenewalWatch\'s access completely, also delete it under Enterprise applications in the Microsoft Entra admin center.')) return;
+      try { await apiPost('/api/m365', { action: 'disconnect', workspaceId: state.ws.id }); await refreshWorkspaceRow(); render(); toast('Microsoft 365 disconnected'); }
+      catch (err) { toast(err.message, true); }
+      return;
+    }
+    case 'google-signin': {
+      track('login', { method: 'google' });
+      const { error } = await state.sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/app` } });
+      if (error) toast(error.message, true);
+      return;
+    }
     case 'reset-cal': {
       if (!confirm('Make a new calendar link? Calendars subscribed with the old link will stop updating.')) return;
       const { error } = await state.sb.from('workspaces').update({ calendar_token: crypto.randomUUID() }).eq('id', state.ws.id);
@@ -1298,7 +1416,7 @@ document.addEventListener('click', async e => {
 document.addEventListener('submit', e => {
   const f = e.target;
   const handlers = {
-    'auth-form': submitAuth, 'ws-form': saveWorkspaceName, 'reminder-form': saveReminders, 'invite-form': invite,
+    'auth-form': submitAuth, 'chat-form': saveChat, 'ws-form': saveWorkspaceName, 'reminder-form': saveReminders, 'invite-form': invite,
     'recovery-form': async form => {
       const { error } = await state.sb.auth.updateUser({ password: form.password.value });
       if (error) return toast(error.message, true);

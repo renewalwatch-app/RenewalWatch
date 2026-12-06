@@ -28,6 +28,12 @@
   "functions": {
     "api/cron-reminders.js": {
       "maxDuration": 60
+    },
+    "api/m365-callback.js": {
+      "maxDuration": 30
+    },
+    "api/m365.js": {
+      "maxDuration": 30
     }
   }
 }

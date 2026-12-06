@@ -2,6 +2,8 @@ import { CAT, EXTRA_REMINDER_DATES } from '../assets/categories.js';
 import { env, json, supabase, fetchAll } from './_lib.js';
 import { checkTarget, lookup } from './_expiry.js';
 import { sendPendingSignups } from './_signup.js';
+import { sendChat } from './_chat.js';
+import { syncAllM365 } from './_m365.js';
 
 // Runs once a day (see vercel.json). Emails each workspace a digest of upcoming renewals.
 export async function GET(request) {
@@ -13,8 +15,12 @@ export async function GET(request) {
   const today = torontoToday();
   const checks = await refreshAutoChecks(today);
   const horizon = addDays(today, 400);
+  let m365 = null;
+  try { m365 = await syncAllM365(); } catch (err) { console.error(err); m365 = { error: String(err.message || err) }; }
   const [workspaces, members, items] = await Promise.all([
-    fetchAll('workspaces?select=id,name,plan,reminder_days,notify_emails'),
+    // Falls back to the older columns if the Dec 2026 database upgrade hasn't been run yet.
+    fetchAll('workspaces?select=id,name,plan,reminder_days,notify_emails,chat_webhook')
+      .catch(() => fetchAll('workspaces?select=id,name,plan,reminder_days,notify_emails')),
     fetchAll('members?select=workspace_id,email', 'workspace_id,user_id'),
     fetchAll(`items?select=id,workspace_id,name,category,vendor,expiry_date,renewal_cost,auto_renew,details` +
       `&status=neq.retired&or=(expiry_date.lte.${horizon},details->>os_eos.lte.${horizon})`),
@@ -23,17 +29,26 @@ export async function GET(request) {
   const digests = buildDigests({ today, workspaces, members, items });
   const results = [];
   for (const d of digests) {
-    try {
-      await sendEmail(d);
-      results.push({ workspace: d.workspaceId, sent: d.to.length, lines: d.lines.length });
-    } catch (err) {
-      console.error(err);
-      results.push({ workspace: d.workspaceId, error: String(err.message || err) });
+    const r = { workspace: d.workspaceId, lines: d.lines.length };
+    if (d.to.length) {
+      try { await sendEmail(d); r.sent = d.to.length; } catch (err) { console.error(err); r.error = String(err.message || err); }
     }
+    if (d.chatWebhook) {
+      try {
+        const overdue = d.lines.filter(l => l.left < 0).length;
+        await sendChat(d.chatWebhook, {
+          title: overdue ? `${overdue} overdue and ${d.lines.length - overdue} upcoming renewals` : `${d.lines.length} upcoming renewal${d.lines.length === 1 ? '' : 's'}`,
+          subtitle: d.workspaceName, lines: d.lines,
+          appUrl: env('APP_URL', 'https://www.renewalwatch.ca').replace(/\/$/, '') + '/app',
+        });
+        r.chat = true;
+      } catch (err) { console.error(err); r.chatError = String(err.message || err); }
+    }
+    results.push(r);
   }
   let signupEmails = 0;
   try { signupEmails = await sendPendingSignups(); } catch (err) { console.error(err); }
-  return json({ today, checks, signupEmails, digests: results.length, results });
+  return json({ today, checks, m365, signupEmails, digests: results.length, results });
 }
 
 // Pure function so it can be tested without a database.
@@ -70,7 +85,8 @@ export function buildDigests({ today, workspaces, members, items }) {
       ? ws.notify_emails
       : members.filter(m => m.workspace_id === ws.id).map(m => m.email);
     const to = [...new Set(emails.filter(Boolean))];
-    if (to.length) out.push({ workspaceId: ws.id, workspaceName: ws.name, to, lines });
+    const chatWebhook = ws.plan === 'pro' && ws.chat_webhook ? ws.chat_webhook : null;
+    if (to.length || chatWebhook) out.push({ workspaceId: ws.id, workspaceName: ws.name, to, lines, chatWebhook });
   }
   return out;
 }

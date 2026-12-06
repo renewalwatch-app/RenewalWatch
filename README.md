@@ -134,3 +134,9 @@ The Pro plan adds:
 
 ## Sign-up notifications and user list (added Dec 2026)
 Run supabase/upgrade-2026-12-signups.sql once in the Supabase SQL Editor. Every new sign-up is saved to the `signups` table and emailed to support@renewalwatch.ca (change with the optional ADMIN_EMAIL environment variable in Vercel). See all users in Table Editor under `admin_users`. If an instant email ever fails, the daily 6 a.m. job sends it.
+
+## Microsoft 365 sync, Teams/Slack alerts, Google sign-in (added Dec 2026)
+Run supabase/upgrade-2026-12-integrations.sql in the Supabase SQL Editor.
+Vercel environment variables: M365_CLIENT_ID and M365_CLIENT_SECRET (from the Microsoft Entra app registration).
+Entra app: multitenant, Web redirect URI https://www.renewalwatch.ca/api/m365-callback, Microsoft Graph application permission Organization.Read.All. The client secret expires; renew it before then.
+Google sign-in is configured in Supabase (Authentication > Sign In / Providers > Google) with a Google Cloud OAuth web client.

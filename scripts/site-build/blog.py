@@ -15,7 +15,7 @@ for p in POSTS:
     <p class="meta">By the RenewalWatch team · {nice(p["date"])}</p>
     {md(p["body"])}
   </article>
-  {CTA.format(h="Never miss an IT renewal", p="RenewalWatch tracks warranties, licences, domains, certificates and contracts, and emails you before anything expires. Free for up to 25 hardware items. Pro ($12/month) adds software, domains, SSL certificates, contracts and more.")}
+  {CTA.format(h="Never miss an IT renewal", p="RenewalWatch tracks warranties, licences, domains, certificates and contracts, and emails you before anything expires. Free for up to 25 items, including 3 domains or SSL certificates. Pro ($12/month) adds software, contracts, Teams and Slack alerts and more.")}
   <h2 style="margin-top:30px">More from the blog</h2>
   <div class="post-list">{related}</div>
 </main>'''
@@ -34,7 +34,7 @@ page('/blog', 'RenewalWatch Blog: IT Asset, License and Renewal Tips for Small B
   <h1>Blog</h1>
   <p class="lead">Practical guides for keeping small business IT running: renewals, licences, hardware and the things that quietly expire.</p>
   <div class="post-list">{cards}</div>
-  {CTA.format(h="Try RenewalWatch free", p="Get emailed before warranties, licences, domains and certificates expire. Free for up to 25 hardware items. Pro ($12/month) adds software, domains, SSL certificates, contracts and more.")}
+  {CTA.format(h="Try RenewalWatch free", p="Get emailed before warranties, licences, domains and certificates expire. Free for up to 25 items, including 3 domains or SSL certificates. Pro ($12/month) adds software, contracts, Teams and Slack alerts and more.")}
 </main>''')
 
 # sitemap

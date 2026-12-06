@@ -25,7 +25,7 @@ TOOL_JS = '''<script>
         var html = '<div class="muted small">' + e(j.host) + '</div><div class="big">' + head + '</div>' +
           '<p style="margin:4px 0 0">%(label)s <strong>' + fmt(j.date) + '</strong>' + (j.issuer ? ' &middot; Issued by ' + e(j.issuer) : '') + '</p>' +
           '<p style="margin:14px 0 0"><a class="btn primary" href="/app?signup=1">Get alerts before it expires</a></p>' +
-          '<p class="small muted" style="margin:8px 0 0">RenewalWatch Pro rechecks it every day and emails you 30 and 7 days before. Start with a free account and upgrade anytime.</p>';
+          '<p class="small muted" style="margin:8px 0 0">Free account: RenewalWatch rechecks up to 3 domains or certificates every day and emails you 30 and 7 days before. Pro covers unlimited.</p>';
         show(cls, html);
         if (window.rwTrack) window.rwTrack('tool_check', { tool: TYPE, result: cls });
         history.replaceState(null, '', location.pathname + '?host=' + encodeURIComponent(j.host));
@@ -52,7 +52,7 @@ def tool_page(slug, type_, h1, title, desc, placeholder, label, intro, body_md, 
   <article class="article">{md(body_md)}</article>
   <h2 style="margin-top:1.8em">Questions</h2>
   <div class="faq">{faq_html}</div>
-  {CTA.format(h="Stop checking by hand", p="Add your domains and certificates to RenewalWatch Pro. It checks them every day and emails you before anything expires. Start with a free account and upgrade when you are ready.")}
+  {CTA.format(h="Stop checking by hand", p="Add your domains and certificates to RenewalWatch. It checks them every day and emails you before anything expires. 3 are free on every account; Pro covers unlimited.")}
 </main>'''
     ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": h1, "url": f"{SITE}/tools/{slug}",
            "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"},
@@ -83,7 +83,7 @@ If a renewal is missed, visitors get a full-page browser warning, online forms a
   [("Is this free?", "Yes. You can check as many sites as you like, within a small per-minute limit to prevent abuse."),
    ("Do you store the sites I check?", "No. Results are cached for a short time so repeat checks are fast, and nothing is tied to you."),
    ("Can it check internal or private servers?", "No. It can only reach public websites on port 443. For internal certificates, add them to RenewalWatch with their expiry date and you will get reminders."),
-   ("Can I get alerts instead of checking manually?", "Yes, with RenewalWatch Pro ($12/month). Add the site as an SSL certificate item with automatic checking turned on. It is checked every day and you are emailed 30 and 7 days before it expires.")])
+   ("Can I get alerts instead of checking manually?", "Yes. Create a free RenewalWatch account and add the site as an SSL certificate item with automatic checking turned on. It is checked every day and you are emailed 30 and 7 days before it expires. Free accounts can monitor 3 domains or certificates; Pro ($12/month) covers unlimited.")])
 
 tool_page('domain-expiry-checker', 'domain', 'Domain Expiry Checker',
   'Free Domain Expiry Checker (.ca, .com and more) | RenewalWatch',
@@ -107,7 +107,7 @@ When a domain expires, the website and email that depend on it stop working, oft
   [("Does it work for .ca domains?", "Yes. .ca domains are looked up directly with CIRA's registry data."),
    ("Why can't some domains be checked?", "A few country-code extensions do not publish RDAP data yet. In that case, check with your registrar and add the date to RenewalWatch manually."),
    ("Is the registrar shown?", "No. Registries often show the accredited wholesale registrar rather than the company you actually pay, which is confusing, so we only show the expiry date."),
-   ("Can I get alerts instead of checking manually?", "Yes, with RenewalWatch Pro ($12/month). Add the domain with automatic checking turned on. It is rechecked every day and you are emailed 30 and 7 days before it expires.")])
+   ("Can I get alerts instead of checking manually?", "Yes. Create a free RenewalWatch account and add the domain with automatic checking turned on. It is rechecked every day and you are emailed 30 and 7 days before it expires. Free accounts can monitor 3 domains or certificates; Pro ($12/month) covers unlimited.")])
 
 page('/tools', 'Free IT Tools: SSL & Domain Expiry Checkers | RenewalWatch',
   'Free tools for IT admins and small businesses: check SSL certificate expiry and domain expiry dates instantly.',
@@ -120,5 +120,5 @@ page('/tools', 'Free IT Tools: SSL & Domain Expiry Checkers | RenewalWatch',
     <a class="post-card" href="/blog/it-asset-inventory-spreadsheet-template"><h2>IT Asset and Renewal Spreadsheet</h2><p>A free Excel template with days-left and status columns that update automatically.</p></a>
     <a class="post-card" href="/blog/it-offboarding-checklist"><h2>IT Offboarding Checklist</h2><p>A printable checklist for when an employee leaves: accounts, devices, licenses and access.</p></a>
   </div>
-''' + CTA.format(h="Want reminders instead of manual checks?", p="RenewalWatch tracks warranties, licences, domains, certificates and contracts, and emails you before anything expires. Free for up to 25 hardware items. Pro ($12/month) adds software, domains, SSL certificates, contracts and more.") + '</main>')
+''' + CTA.format(h="Want reminders instead of manual checks?", p="RenewalWatch tracks warranties, licences, domains, certificates and contracts, and emails you before anything expires. Free for up to 25 items, including 3 domains or SSL certificates. Pro ($12/month) adds software, contracts, Teams and Slack alerts and more.") + '</main>')
 print('tools done')

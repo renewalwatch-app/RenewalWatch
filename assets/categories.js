@@ -95,6 +95,9 @@ export const CATEGORIES = [
 export const CAT = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 export const FREE_CATEGORY_IDS = CATEGORIES.filter(c => c.tier === 'free').map(c => c.id);
 export const isFreeCategory = id => FREE_CATEGORY_IDS.includes(id);
+// The free plan may also track a few domains / SSL certificates (with automatic daily checks).
+export const FREE_MONITOR_CATS = ['domain', 'ssl'];
+export const FREE_MONITOR_LIMIT = 3;
 
 // Extra dates (besides the main key date) that should trigger reminders.
 export const EXTRA_REMINDER_DATES = [{ k: 'os_eos', label: 'OS end of support' }];

@@ -11,5 +11,6 @@ export function GET() {
     priceLabel: env('PRICE_LABEL', '$12/month'),
     priceLabelYearly: env('PRICE_LABEL_YEARLY', '$120/year'),
     gaMeasurementId: env('GA_MEASUREMENT_ID'),
+    m365Enabled: !!(env('M365_CLIENT_ID') && env('M365_CLIENT_SECRET')),
   });
 }

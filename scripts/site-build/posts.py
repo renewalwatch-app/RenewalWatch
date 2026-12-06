@@ -36,7 +36,7 @@ Start with the things that cost money or cause an outage when they lapse:
 ## When a spreadsheet stops being enough
 A spreadsheet only works when someone opens it. The most common way renewals get missed is not a bad spreadsheet; it is a busy month where nobody looked.
 
-That is why we built [RenewalWatch](/). It holds the same information, but emails you 30 and 7 days before anything expires, checks domain and SSL dates automatically every day, and puts renewals on your calendar. The free plan covers up to 25 hardware items. Pro ($12/month) adds software, domains, certificates and contracts, automatic checks and spreadsheet import, so you can bring this sheet straight in.
+That is why we built [RenewalWatch](/). It holds the same information, but emails you 30 and 7 days before anything expires, checks domain and SSL dates automatically every day, and puts renewals on your calendar. The free plan covers up to 25 hardware items plus 3 domains or certificates. Pro ($12/month) adds software, contracts and spreadsheet import, so you can bring this sheet straight in.
 '''),
 
 dict(slug='how-to-track-software-license-renewals', date='2026-12-04',
@@ -86,7 +86,7 @@ Before renewing, compare seats purchased with seats in use. Former employees who
 Put a 15-minute recurring meeting with yourself on the first Monday of each month. Look at everything renewing in the next 90 days and decide: renew, reduce, renegotiate or cancel. That one habit prevents most surprises.
 
 ## Doing it the easy way
-If you would rather not maintain spreadsheets and calendar entries by hand, [RenewalWatch](/) was built for exactly this. Add each subscription with its renewal date, seats and cost, and it emails you before each renewal, shows total annual spend and flags unused seats. Software and subscription tracking is part of Pro ($12/month); you can start with a free account.
+If you would rather not maintain spreadsheets and calendar entries by hand, [RenewalWatch](/) was built for exactly this. Add each subscription with its renewal date, seats and cost, and it emails you before each renewal, shows total annual spend and flags unused seats. Software tracking is part of Pro ($12/month); you can start with a free account.
 '''),
 
 dict(slug='what-happens-when-ssl-certificate-expires', date='2026-12-03',
@@ -137,7 +137,7 @@ A certificate that used to be renewed once a year will soon need renewing roughl
 3. **Monitor independently.** Check expiry dates from outside, not just in the tool that does the renewing.
 4. **Send alerts to a shared mailbox**, not to one person's inbox.
 
-[RenewalWatch](/) does steps 3 and 4 for you. Add each public site as an SSL item with automatic checking on, and it checks the live certificate every day and emails you 30 and 7 days before expiry. Internal certificates can be added with their date for reminders too. SSL and domain monitoring are part of Pro ($12/month); you can start with a free account.
+[RenewalWatch](/) does steps 3 and 4 for you. Add each public site as an SSL item with automatic checking on, and it checks the live certificate every day and emails you 30 and 7 days before expiry. Internal certificates can be added with their date for reminders too. Every free account can monitor 3 domains or certificates; Pro ($12/month) covers unlimited.
 '''),
 
 dict(slug='laptop-replacement-cycle-small-business', date='2026-12-02',
