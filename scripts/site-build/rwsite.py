@@ -87,7 +87,7 @@ HEADER = '''<nav class="lp-nav">
 </nav>'''
 
 FOOTER = '''<footer class="site-footer">
-  © <span id="yr"></span> RenewalWatch · Made in Canada 🇨🇦 · <a href="/tools">Free tools</a> · <a href="/blog">Blog</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+  © <span id="yr"></span> RenewalWatch · Made in Canada 🇨🇦 · <a href="/tools">Free tools</a> · <a href="/blog">Blog</a> · <a href="/compare">Compare</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
 </footer>'''
 
 ANALYTICS = '''<script type="module">
@@ -142,7 +142,7 @@ def page(path, title, description, body, extra_head='', og_type='website', jsonl
 </html>
 '''
     out = ROOT + (path.rstrip('/') or '/index') + ('.html' if not path.endswith('.html') else '')
-    if path in ('/tools', '/blog'): out = ROOT + path + '/index.html'
+    if path in ('/tools', '/blog', '/compare'): out = ROOT + path + '/index.html'
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w').write(doc)
     return out

@@ -1084,10 +1084,13 @@ function chatCard(pro, owner) {
       ${cur ? '<div class="chip-row" style="margin-top:10px"><button class="btn" data-action="chat-test">Send test message</button><button class="btn danger" data-action="chat-remove">Turn off</button></div>' : ''}`
       : `<p class="small muted">${cur ? 'Alerts are on.' : 'Alerts are off.'} Only the owner can change this.</p>`}
     <details style="margin-top:12px"><summary class="small" style="cursor:pointer;font-weight:600">How to get the link</summary>
-      <p class="small" style="line-height:1.7;margin:8px 0 0"><strong>Microsoft Teams:</strong> in the channel, click ⋯ (More options), then Workflows. Choose
-      "Post to a channel when a webhook request is received", give it a name, pick the team and channel, and click Add workflow. Copy the link it shows.<br>
-      <strong>Slack:</strong> go to api.slack.com/apps, Create New App, From scratch. Open Incoming Webhooks, turn it on, click Add New Webhook,
-      pick the channel and copy the link (it starts with https://hooks.slack.com/).</p></details>
+      <p class="small" style="line-height:1.7;margin:8px 0 0"><strong>Microsoft Teams:</strong> go to the channel you want, click ⋯ (More options) next to its name, then Workflows. Search for
+      "Send webhook alerts to a channel" (some versions of Teams call it "Post to a channel when a webhook request is received"), give it a name,
+      confirm the team and channel, and save it. Copy the webhook link it shows. Messages post under the name of the person who set it up, so if that
+      person leaves, set it up again.<br>
+      <strong>Slack:</strong> go to api.slack.com/apps and click Create New App, then From scratch. Name it RenewalWatch and pick your workspace.
+      Open Incoming Webhooks, switch it on, click Add New Webhook, choose the channel and click Allow. Copy the link (it starts with
+      https://hooks.slack.com/). Depending on your workspace settings, a Slack admin may need to approve the app.</p></details>
     <p class="small muted" style="margin:10px 0 0">Anyone with this link can post to that channel, so keep it private.</p></div>`;
 }
 

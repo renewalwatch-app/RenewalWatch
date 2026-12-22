@@ -42,6 +42,7 @@ today = datetime.date.today().isoformat()
 urls = [('/', '1.0', 'weekly'), ('/tools', '0.8', 'monthly'), ('/tools/ssl-certificate-checker', '0.9', 'monthly'),
         ('/tools/domain-expiry-checker', '0.9', 'monthly'), ('/blog', '0.8', 'weekly')]
 urls += [(f'/blog/{p["slug"]}', '0.7', 'monthly') for p in POSTS]
+urls += [('/compare', '0.7', 'monthly'), ('/compare/renewalwatch-vs-snipe-it', '0.8', 'monthly'), ('/compare/renewalwatch-vs-spreadsheets', '0.8', 'monthly')]
 urls += [('/privacy', '0.3', 'yearly'), ('/terms', '0.3', 'yearly')]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url><loc>{SITE}{u if u != "/" else "/"}</loc><lastmod>{today}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n' for u, pr, c in urls) + '</urlset>\n'
