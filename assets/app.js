@@ -299,7 +299,7 @@ function upsell(title, points) {
   return `<div class="card locked"><h2>🔒 ${esc(title)}</h2>
     <ul>${points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
     <span class="chip-row"><button class="btn primary" data-action="upgrade" data-period="monthly">Upgrade to Pro · ${esc(state.cfg.priceLabel)}</button>
-    <button class="btn" data-action="upgrade" data-period="yearly">${esc(state.cfg.priceLabelYearly)} · 2 months free</button></span></div>`;
+    <button class="btn" data-action="upgrade" data-period="yearly">${esc(state.cfg.priceLabelYearly)} (save $24)</button></span></div>`;
 }
 
 // ---------------- dashboard ----------------
@@ -1021,7 +1021,7 @@ function viewSettings() {
         ${pro ? ' Unlimited items, all categories, team access and insights.' : ` ${state.items.length} of ${FREE_ITEM_LIMIT} items used.`}</p>
         ${owner ? (pro ? '<button class="btn" data-action="manage-billing">Manage billing</button>'
           : `<span class="chip-row"><button class="btn primary" data-action="upgrade" data-period="monthly">Upgrade to Pro · ${esc(state.cfg.priceLabel)}</button>
-    <button class="btn" data-action="upgrade" data-period="yearly">${esc(state.cfg.priceLabelYearly)} · 2 months free</button></span>`) : '<p class="small muted">Only the owner can change the plan.</p>'}
+    <button class="btn" data-action="upgrade" data-period="yearly">${esc(state.cfg.priceLabelYearly)} (save $24)</button></span>`) : '<p class="small muted">Only the owner can change the plan.</p>'}
       </div>
     </div>
     <div class="card"><h2>Email reminders</h2>
