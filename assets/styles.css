@@ -172,3 +172,9 @@ html.app-shell body {
   padding-right: env(safe-area-inset-right, 0px);
   box-sizing: border-box;
 }
+
+/* Keep the app header pinned to the top. Safari on iPhone then tints the
+   status-bar area to the header's dark colour instead of fading the header
+   into the light page background. */
+html.app-shell .topbar { position: sticky; top: 0; z-index: 40; }
+@media print { html.app-shell .topbar { position: static; } }
