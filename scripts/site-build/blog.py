@@ -21,7 +21,7 @@ for p in POSTS:
 </main>'''
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": p['h1'], "description": p['desc'],
           "datePublished": p['date'], "dateModified": p['date'], "mainEntityOfPage": url,
-          "image": f"{SITE}/assets/og-image.png",
+          "image": f"{SITE}/assets/og-image.png?v=2",
           "author": {"@type": "Organization", "name": "RenewalWatch", "url": SITE},
           "publisher": {"@type": "Organization", "name": "RenewalWatch", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/icon-512.png"}}}
     page(f'/blog/{p["slug"]}', p['title'] + ' | RenewalWatch', p['desc'], body, og_type='article', jsonld=ld)

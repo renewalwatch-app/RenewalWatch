@@ -128,7 +128,7 @@ function renderSetup() {
 function renderAuth(tab = 'signin', message = '', isErr = false) {
   trackPage(`/app/${tab === 'signup' ? 'create-account' : tab === 'forgot' ? 'forgot-password' : 'sign-in'}`, 'RenewalWatch sign in');
   root.innerHTML = `<div class="auth-wrap"><div class="card auth-card">
-    <a class="logo" href="/" style="color:var(--ink);margin-bottom:14px"><span class="logo-mark" style="color:#fff">R</span>RenewalWatch</a>
+    <a class="logo" href="/" style="color:var(--ink);margin-bottom:14px"><img class="logo-mark" src="/assets/favicon.svg?v=2" alt="" width="26" height="26">RenewalWatch</a>
     <div class="tabs">
       <button data-action="auth-tab" data-tab="signin" class="${tab === 'signin' ? 'active' : ''}">Sign in</button>
       <button data-action="auth-tab" data-tab="signup" class="${tab === 'signup' ? 'active' : ''}">Create account</button>
@@ -262,7 +262,7 @@ function render() {
   const nav = [['dashboard', 'Dashboard'], ['inventory', 'Inventory'], ['people', 'People'], ['settings', 'Settings']];
   root.innerHTML = `
     <header class="topbar"><div class="topbar-inner">
-      <a class="logo" href="#dashboard"><span class="logo-mark">R</span>RenewalWatch</a>
+      <a class="logo" href="#dashboard"><img class="logo-mark" src="/assets/favicon.svg?v=2" alt="" width="26" height="26">RenewalWatch</a>
       <nav class="nav">${nav.map(([id, label]) =>
         `<a href="#${id}" class="${state.view === id ? 'active' : ''}">${label}${id === 'people' && !isPro() ? ' 🔒' : ''}</a>`).join('')}</nav>
       <div class="ws-pill">${esc(state.ws.name)} <span class="plan ${isPro() ? 'pro' : ''}">${isPro() ? 'Pro' : 'Free'}</span></div>

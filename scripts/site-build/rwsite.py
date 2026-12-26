@@ -81,7 +81,7 @@ CSS = '''
 '''
 
 HEADER = '''<nav class="lp-nav">
-  <a class="logo" href="/"><span class="logo-mark">R</span>RenewalWatch</a>
+  <a class="logo" href="/"><img class="logo-mark" src="/assets/favicon.svg?v=2" alt="" width="26" height="26">RenewalWatch</a>
   <div class="lp-links"><a class="plain" href="/tools">Free tools</a><a class="plain" href="/blog">Blog</a>
     <a class="btn" href="/app">Sign in</a><a class="btn primary" href="/app?signup=1">Start free</a></div>
 </nav>'''
@@ -127,7 +127,7 @@ def page(path, title, description, body, extra_head='', og_type='website', jsonl
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
-  <meta property="og:image" content="{SITE}/assets/og-image.png">
+  <meta property="og:image" content="{SITE}/assets/og-image.png?v=2">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/styles.css">
   <link rel="stylesheet" href="/assets/site.css">

@@ -39,7 +39,7 @@ def compare_page(slug, title, h1, desc, intro, tbl, body_md, faq, updated='2026-
 </main>'''
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc,
            "datePublished": updated, "dateModified": updated, "mainEntityOfPage": url,
-           "image": f"{SITE}/assets/og-image.png",
+           "image": f"{SITE}/assets/og-image.png?v=2",
            "author": {"@type": "Organization", "name": "RenewalWatch", "url": SITE},
            "publisher": {"@type": "Organization", "name": "RenewalWatch", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/icon-512.png"}}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
