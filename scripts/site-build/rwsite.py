@@ -118,10 +118,10 @@ def page(path, title, description, body, extra_head='', og_type='website', jsonl
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{url}">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#0f172a">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="RenewalWatch">
   <meta property="og:url" content="{url}">
