@@ -160,3 +160,15 @@ tr.clickable:hover td { background: #f8fafc; }
 .google-btn { width: 100%; justify-content: center; gap: 10px; padding: 10px 14px; margin-bottom: 4px; }
 .or-line { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; margin: 12px 0; }
 .or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* Phones with a notch or Dynamic Island: draw a dark strip behind the status bar
+   so the app header starts below it and isn't softened by Safari's edge blur. */
+html.app-shell { background: var(--ink); }
+html.app-shell body {
+  min-height: 100vh;
+  border-top: env(safe-area-inset-top, 0px) solid var(--ink);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  box-sizing: border-box;
+}
