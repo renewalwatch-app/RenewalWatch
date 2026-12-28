@@ -58,6 +58,25 @@
     .feature .ico { font-size: 24px; }
     .feature h3 { margin: 8px 0 6px; }
     .feature p { margin: 0; color: #475569; font-size: 14px; }
+    /* Features: tap-to-expand rows on phones, normal cards on larger screens */
+    .feat-acc summary { list-style: none; cursor: pointer; }
+    .feat-acc summary::-webkit-details-marker { display: none; }
+    @media (max-width: 860px) {
+      .feat-acc { gap: 8px; }
+      .feat-acc details.feature { padding: 0; }
+      .feat-acc summary { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+      .feat-acc summary .ico { font-size: 22px; }
+      .feat-acc summary h3 { margin: 0; flex: 1; font-size: 16px; }
+      .feat-acc .chev { color: var(--muted); font-size: 18px; transition: transform .2s; }
+      .feat-acc details[open] .chev { transform: rotate(180deg); }
+      .feat-acc details p { padding: 0 16px 16px 50px; }
+    }
+    @media (min-width: 861px) {
+      .feat-acc summary { pointer-events: none; }
+      .feat-acc summary .ico { display: block; }
+      .feat-acc .chev { display: none; }
+    }
+
     .pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 820px; margin: auto; }
     @media (max-width: 720px) { .pricing { grid-template-columns: 1fr; } }
     .price-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
@@ -98,20 +117,20 @@
   <section class="band">
     <h2>Everything that expires, in one list</h2>
     <p class="center">Spreadsheets don't send reminders. Vendor emails get buried. RenewalWatch keeps the dates and nags you at the right time.</p>
-    <div class="features">
-      <div class="feature"><div class="ico">💻</div><h3>Hardware and warranties</h3><p>Laptops, desktops, printers, phones and monitors with serials, asset tags, who has them and when coverage ends.</p></div>
-      <div class="feature"><div class="ico">🖥️</div><h3>Servers and network</h3><p>Hostnames, IPs, roles, OS end-of-support dates, patch dates, firmware versions and support contracts for servers, VMs, firewalls and switches.</p></div>
-      <div class="feature"><div class="ico">🔑</div><h3>Software and SaaS</h3><p>Licenses and subscriptions with seat counts, so you spot unused seats before you pay for them again.</p></div>
-      <div class="feature"><div class="ico">🌐</div><h3>Domains and SSL</h3><p>Enter a domain or website and RenewalWatch looks up the real expiry date and rechecks it every day. 3 are free on every account.</p></div>
-      <div class="feature"><div class="ico">📄</div><h3>Contracts and compliance</h3><p>ISP circuits, phone systems, leases, maintenance contracts, cyber insurance and audits.</p></div>
-      <div class="feature"><div class="ico">✅</div><h3>Recurring IT tasks</h3><p>Backup restore tests, access reviews, password rotations and battery swaps that repeat on a schedule.</p></div>
-      <div class="feature"><div class="ico">🏷️</div><h3>QR labels and history</h3><p>Print QR stickers for your equipment. Scan one with any phone camera to open the item and see everyone who has had it.</p></div>
-      <div class="feature"><div class="ico">💵</div><h3>Equipment value</h3><p>See what your hardware is worth today and what's reaching the end of its life next year, so replacements are budgeted, not a surprise.</p></div>
-      <div class="feature"><div class="ico">📎</div><h3>Files in one place</h3><p>Attach the invoice, warranty certificate or contract to each item so it's there when you need to make a claim or renew.</p></div>
-      <div class="feature"><div class="ico">📧</div><h3>Email and calendar reminders</h3><p>A digest lands in your inbox before each date, and every renewal can appear in Outlook or Google Calendar automatically.</p></div>
-      <div class="feature"><div class="ico">👋</div><h3>Offboarding checklists</h3><p>See everything assigned to a departing employee and print a checklist of licenses to reclaim and gear to collect.</p></div>
-      <div class="feature"><div class="ico">💬</div><h3>Teams and Slack alerts</h3><p>Get the renewal digest in the channel your team already watches, not just in someone's inbox.</p></div>
-      <div class="feature"><div class="ico">📊</div><h3>Spend forecast and health checks</h3><p>See renewal costs by month for the next year, plus unpatched servers, stale firmware and untested backups.</p></div>
+    <div class="features feat-acc">
+      <details class="feature"><summary><span class="ico">💻</span><h3>Hardware and warranties</h3><span class="chev" aria-hidden="true">⌄</span></summary><p>Laptops, desktops, printers, phones and monitors with serials, asset tags, who has them and when coverage ends.</p></details>
+      <details class="feature"><summary><span class="ico">🖥️</span><h3>Servers and network</h3><span class="chev" aria-hidden="true">⌄</span></summary><p>Hostnames, IPs, roles, OS end-of-support dates, patch dates, firmware versions and support contracts for servers, VMs, firewalls and switches.</p></details>
+      <details class="feature"><summary><span class="ico">🔑</span><h3>Software and SaaS</h3><span class="chev" aria-hidden="true">⌄</span></summary><p>Licenses and subscriptions with seat counts, so you spot unused seats before you pay for them again.</p></details>
+      <details class="feature"><summary><span class="ico">🌐</span><h3>Domains and SSL</h3><span class="chev" aria-hidden="true">⌄</span></summary><p>Enter a domain or website and RenewalWatch looks up the real expiry date and rechecks it every day. 3 are free on every account.</p></details>
+      <details class="feature"><summary><span class="ico">📄</span><h3>Contracts and compliance</h3><span class="chev" aria-hidden="true">⌄</span></summary><p>ISP circuits, phone systems, leases, maintenance contracts, cyber insurance and audits.</p></details>
+      <details class="feature"><summary><span class="ico">✅</span><h3>Recurring IT tasks</h3><span class="chev" aria-hidden="true">⌄</span></summary><p>Backup restore tests, access reviews, password rotations and battery swaps that repeat on a schedule.</p></details>
+      <details class="feature"><summary><span class="ico">🏷️</span><h3>QR labels and history</h3><span class="chev" aria-hidden="true">⌄</span></summary><p>Print QR stickers for your equipment. Scan one with any phone camera to open the item and see everyone who has had it.</p></details>
+      <details class="feature"><summary><span class="ico">💵</span><h3>Equipment value</h3><span class="chev" aria-hidden="true">⌄</span></summary><p>See what your hardware is worth today and what's reaching the end of its life next year, so replacements are budgeted, not a surprise.</p></details>
+      <details class="feature"><summary><span class="ico">📎</span><h3>Files in one place</h3><span class="chev" aria-hidden="true">⌄</span></summary><p>Attach the invoice, warranty certificate or contract to each item so it's there when you need to make a claim or renew.</p></details>
+      <details class="feature"><summary><span class="ico">📧</span><h3>Email and calendar reminders</h3><span class="chev" aria-hidden="true">⌄</span></summary><p>A digest lands in your inbox before each date, and every renewal can appear in Outlook or Google Calendar automatically.</p></details>
+      <details class="feature"><summary><span class="ico">👋</span><h3>Offboarding checklists</h3><span class="chev" aria-hidden="true">⌄</span></summary><p>See everything assigned to a departing employee and print a checklist of licenses to reclaim and gear to collect.</p></details>
+      <details class="feature"><summary><span class="ico">💬</span><h3>Teams and Slack alerts</h3><span class="chev" aria-hidden="true">⌄</span></summary><p>Get the renewal digest in the channel your team already watches, not just in someone's inbox.</p></details>
+      <details class="feature"><summary><span class="ico">📊</span><h3>Spend forecast and health checks</h3><span class="chev" aria-hidden="true">⌄</span></summary><p>See renewal costs by month for the next year, plus unpatched servers, stale firmware and untested backups.</p></details>
     </div>
   </section>
 
@@ -186,6 +205,15 @@
       if (c.priceLabel) document.getElementById('price-label').textContent = c.priceLabel;
       if (c.priceLabelYearly) document.getElementById('price-label-y').textContent = c.priceLabelYearly;
     }).catch(() => {});
+  </script>
+  <script>
+    // Phones: first feature open as a hint. Larger screens: all open, shown as cards.
+    (function () {
+      var list = document.querySelectorAll('.feat-acc details');
+      var wide = matchMedia('(min-width: 861px)');
+      function apply() { list.forEach(function (d, i) { d.open = wide.matches || i === 0; }); }
+      apply(); wide.addEventListener('change', apply);
+    })();
   </script>
 </body>
 </html>
