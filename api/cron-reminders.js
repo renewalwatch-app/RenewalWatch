@@ -4,6 +4,7 @@ import { checkTarget, lookup } from './_expiry.js';
 import { sendPendingSignups } from './_signup.js';
 import { sendChat } from './_chat.js';
 import { syncAllM365 } from './_m365.js';
+import { sendWeeklyReport } from './_report.js';
 
 // Runs once a day (see vercel.json). Emails each workspace a digest of upcoming renewals.
 export async function GET(request) {
@@ -48,7 +49,12 @@ export async function GET(request) {
   }
   let signupEmails = 0;
   try { signupEmails = await sendPendingSignups(); } catch (err) { console.error(err); }
-  return json({ today, checks, m365, signupEmails, digests: results.length, results });
+  let weekly = null;
+  const weekday = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', weekday: 'short' }).format(new Date());
+  if (weekday === 'Mon') {
+    try { weekly = await sendWeeklyReport(); } catch (err) { console.error(err); weekly = { error: String(err.message || err) }; }
+  }
+  return json({ today, checks, m365, weekly, signupEmails, digests: results.length, results });
 }
 
 // Pure function so it can be tested without a database.

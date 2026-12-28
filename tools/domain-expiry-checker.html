@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="/assets/site.css">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Domain Expiry Checker", "url": "https://www.renewalwatch.ca/tools/domain-expiry-checker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "description": "Find out when a domain name expires. Works for .ca, .com, .net, .org and most other extensions using official registry RDAP data. Free, no sign-up."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it work for .ca domains?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. .ca domains are looked up directly with CIRA's registry data."}}, {"@type": "Question", "name": "Why can't some domains be checked?", "acceptedAnswer": {"@type": "Answer", "text": "A few country-code extensions do not publish RDAP data yet. In that case, check with your registrar and add the date to RenewalWatch manually."}}, {"@type": "Question", "name": "Is the registrar shown?", "acceptedAnswer": {"@type": "Answer", "text": "No. Registries often show the accredited wholesale registrar rather than the company you actually pay, which is confusing, so we only show the expiry date."}}, {"@type": "Question", "name": "Can I get alerts instead of checking manually?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Create a free RenewalWatch account and add the domain with automatic checking turned on. It is rechecked every day and you are emailed 30 and 7 days before it expires. Free accounts can monitor 3 domains or certificates; Pro ($12/month) covers unlimited."}}]}]</script>
   <style>.faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0}.faq summary{font-weight:600;cursor:pointer}.faq p{margin:8px 0 0;line-height:1.6}</style>
+  <script src="/assets/track.js" defer></script>
 </head>
 <body>
 <nav class="lp-nav">
@@ -68,7 +69,7 @@
       .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
       .then(function(res){
         var j = res.j;
-        if (!res.ok) { show('err', '<strong>Could not check that.</strong><p>' + e(j.error || 'Please try again.') + '</p>'); return; }
+        if (!res.ok) { if (window.rwBeacon) window.rwBeacon('tool', TYPE + ':err'); show('err', '<strong>Could not check that.</strong><p>' + e(j.error || 'Please try again.') + '</p>'); return; }
         var d = j.daysLeft, cls = d < 0 ? 'bad' : d <= 30 ? 'warn' : 'ok';
         var head = d < 0 ? 'Expired ' + Math.abs(d) + ' day' + (Math.abs(d) === 1 ? '' : 's') + ' ago' : d === 0 ? 'Expires today' : d + ' day' + (d === 1 ? '' : 's') + ' left';
         var html = '<div class="muted small">' + e(j.host) + '</div><div class="big">' + head + '</div>' +
@@ -77,6 +78,7 @@
           '<p class="small muted" style="margin:8px 0 0">Free account: RenewalWatch rechecks up to 3 domains or certificates every day and emails you 30 and 7 days before. Pro covers unlimited.</p>';
         show(cls, html);
         if (window.rwTrack) window.rwTrack('tool_check', { tool: TYPE, result: cls });
+        if (window.rwBeacon) window.rwBeacon('tool', TYPE + ':' + cls);
         history.replaceState(null, '', location.pathname + '?host=' + encodeURIComponent(j.host));
       })
       .catch(function(){ show('err', '<strong>Network error.</strong><p>Please try again in a moment.</p>'); })

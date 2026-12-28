@@ -133,6 +133,7 @@ def page(path, title, description, body, extra_head='', og_type='website', jsonl
   <link rel="stylesheet" href="/assets/site.css">
   {ld}
   {extra_head}
+  <script src="/assets/track.js" defer></script>
 </head>
 <body>
 {HEADER}

@@ -19,7 +19,7 @@ TOOL_JS = '''<script>
       .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
       .then(function(res){
         var j = res.j;
-        if (!res.ok) { show('err', '<strong>Could not check that.</strong><p>' + e(j.error || 'Please try again.') + '</p>'); return; }
+        if (!res.ok) { if (window.rwBeacon) window.rwBeacon('tool', TYPE + ':err'); show('err', '<strong>Could not check that.</strong><p>' + e(j.error || 'Please try again.') + '</p>'); return; }
         var d = j.daysLeft, cls = d < 0 ? 'bad' : d <= 30 ? 'warn' : 'ok';
         var head = d < 0 ? 'Expired ' + Math.abs(d) + ' day' + (Math.abs(d) === 1 ? '' : 's') + ' ago' : d === 0 ? 'Expires today' : d + ' day' + (d === 1 ? '' : 's') + ' left';
         var html = '<div class="muted small">' + e(j.host) + '</div><div class="big">' + head + '</div>' +
@@ -28,6 +28,7 @@ TOOL_JS = '''<script>
           '<p class="small muted" style="margin:8px 0 0">Free account: RenewalWatch rechecks up to 3 domains or certificates every day and emails you 30 and 7 days before. Pro covers unlimited.</p>';
         show(cls, html);
         if (window.rwTrack) window.rwTrack('tool_check', { tool: TYPE, result: cls });
+        if (window.rwBeacon) window.rwBeacon('tool', TYPE + ':' + cls);
         history.replaceState(null, '', location.pathname + '?host=' + encodeURIComponent(j.host));
       })
       .catch(function(){ show('err', '<strong>Network error.</strong><p>Please try again in a moment.</p>'); })
