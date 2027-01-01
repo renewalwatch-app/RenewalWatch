@@ -23,6 +23,7 @@ export function buildChatPayload(url, { title, subtitle, lines = [], text, appUr
       `*${title}*${subtitle ? `\n${subtitle}` : ''}`,
       ...rows.map(r => `${r.urgent ? '🔴' : '🟡'} *${r.main}*: ${r.detail}`),
       text || '', more, appUrl ? `<${appUrl}|Open RenewalWatch>` : '',
+      '_Sent by <https://www.renewalwatch.ca/?utm_source=slack&utm_medium=chat|RenewalWatch>, the free renewal tracker for small IT teams_',
     ].filter(Boolean).join('\n');
     return { text: body };
   }
@@ -34,6 +35,7 @@ export function buildChatPayload(url, { title, subtitle, lines = [], text, appUr
     ...rows.map(r => ({ type: 'TextBlock', wrap: true, text: `**${r.main}**  \n${r.detail}`, color: r.urgent ? 'Attention' : 'Default' })),
     ...(text ? [{ type: 'TextBlock', text, wrap: true }] : []),
     ...(more ? [{ type: 'TextBlock', text: more, isSubtle: true, wrap: true }] : []),
+    { type: 'TextBlock', text: 'Sent by [RenewalWatch](https://www.renewalwatch.ca/?utm_source=teams&utm_medium=chat), the free renewal tracker for small IT teams', isSubtle: true, size: 'Small', wrap: true },
   ];
   return {
     type: 'message',

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free SPF, DKIM &amp; DMARC Checker | RenewalWatch</title>
+  <meta name="description" content="Free SPF, DKIM and DMARC checker. Enter a domain to see if its email is protected from spoofing, with a grade and plain-English fixes. No sign-up.">
+  <link rel="canonical" href="https://www.renewalwatch.ca/tools/email-security-checker">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RenewalWatch">
+  <meta property="og:url" content="https://www.renewalwatch.ca/tools/email-security-checker">
+  <meta property="og:title" content="Free SPF, DKIM &amp; DMARC Checker | RenewalWatch">
+  <meta property="og:description" content="Free SPF, DKIM and DMARC checker. Enter a domain to see if its email is protected from spoofing, with a grade and plain-English fixes. No sign-up.">
+  <meta property="og:image" content="https://www.renewalwatch.ca/assets/og-image.png?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Email Security Checker", "url": "https://www.renewalwatch.ca/tools/email-security-checker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "description": "Free SPF, DKIM and DMARC checker. Enter a domain to see if its email is protected from spoofing, with a grade and plain-English fixes. No sign-up."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Check as many domains as you like, within a small per-minute limit to prevent abuse. No sign-up needed."}}, {"@type": "Question", "name": "Do you store the domains I check?", "acceptedAnswer": {"@type": "Answer", "text": "No. The lookup reads public DNS records and nothing about the domain or you is saved."}}, {"@type": "Question", "name": "Why does it say no DKIM key was found when I have DKIM?", "acceptedAnswer": {"@type": "Answer", "text": "DKIM keys live under a selector name that each email provider chooses. We check the most common ones, including Google Workspace (google) and Microsoft 365 (selector1 and selector2). If yours uses a custom selector, confirm DKIM signing is turned on in your email provider's admin settings."}}, {"@type": "Question", "name": "What is a good DMARC policy?", "acceptedAnswer": {"@type": "Answer", "text": "Start with p=none and a rua= address so you receive reports. Once the reports show only your real mail services passing, move to p=quarantine, then p=reject."}}, {"@type": "Question", "name": "Which email providers does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "Any. It reads the DNS records for the domain, so it works for Microsoft 365, Google Workspace, Zoho, GoDaddy, Namecheap and self-hosted mail."}}]}]</script>
+  <style>.faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0}.faq summary{font-weight:600;cursor:pointer}.faq p{margin:8px 0 0;line-height:1.6}.ec-top{display:flex;gap:14px;align-items:center;margin-bottom:8px}.ec-grade{width:56px;height:56px;border-radius:14px;background:#0f172a;color:#fff;font-size:30px;font-weight:800;display:grid;place-items:center;flex:none}.ec-part{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}.ec-head{display:flex;gap:8px;align-items:center}.ec-word{margin-left:auto;font-size:13px;color:var(--muted)}.ec-part ul{margin:8px 0 0;padding-left:20px}.ec-part li{margin:4px 0;line-height:1.5;font-size:15px}.ec-rec{display:block;margin-top:8px;padding:8px 10px;background:#f1f5f9;border-radius:6px;font-size:12px;word-break:break-all;white-space:pre-wrap}</style>
+  <script src="/assets/track.js" defer></script>
+</head>
+<body>
+<nav class="lp-nav">
+  <a class="logo" href="/"><img class="logo-mark" src="/assets/favicon.svg?v=2" alt="" width="26" height="26">RenewalWatch</a>
+  <div class="lp-links"><a class="plain" href="/tools">Free tools</a><a class="plain" href="/blog">Blog</a>
+    <a class="btn" href="/app">Sign in</a><a class="btn primary" href="/app?signup=1">Start free</a></div>
+</nav>
+<main class="page">
+  <div class="breadcrumb"><a href="/tools">Free tools</a> / Email Security Checker</div>
+  <h1>Email Security Checker: SPF, DKIM and DMARC</h1>
+  <p class="lead">Enter a domain to see whether its SPF, DKIM and DMARC records protect it from spoofing, with a grade and plain-English fixes.</p>
+  <div class="tool-box">
+    <form id="check-form" class="tool-row" autocomplete="off">
+      <input name="host" type="text" inputmode="url" placeholder="yourcompany.com" aria-label="Domain name" required maxlength="253" autocapitalize="off" spellcheck="false">
+      <button class="btn primary" type="submit">Check</button>
+    </form>
+    <div id="result" class="result" aria-live="polite"></div>
+  </div>
+  <article class="article"><h2 id="what-this-checks">What this checks</h2>
+<p><strong>SPF</strong> lists the servers allowed to send email for your domain. We check that there is exactly one SPF record, how it ends (-all, ~all or the unsafe +all) and whether it stays under the 10 DNS lookup limit.</p>
+<p><strong>DMARC</strong> tells receiving servers what to do with email that fails SPF and DKIM: nothing, send it to spam, or reject it. We show your policy and whether you get reports.</p>
+<p><strong>DKIM</strong> adds a digital signature to each email. We look for DKIM keys under the selectors used by Google Workspace, Microsoft 365 and other common providers.</p>
+<p><strong>MX records</strong> show who handles incoming mail for the domain.</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>Without SPF, DKIM and DMARC, anyone can send email that looks like it came from your domain, which is how most invoice and gift card scams start. Major mailbox providers now expect all three, especially from anyone sending a lot of email, so missing records also push your own mail into spam.</p>
+<h2 id="typical-fixes">Typical fixes</h2>
+<ul><li><strong>No SPF:</strong> add one TXT record for your email provider, for example <code>v=spf1 include:spf.protection.outlook.com -all</code> for Microsoft 365 or <code>v=spf1 include:_spf.google.com ~all</code> for Google Workspace.</li><li><strong>Too many SPF lookups:</strong> remove include: entries for services you no longer use.</li><li><strong>No DMARC:</strong> add a TXT record at _dmarc with <code>v=DMARC1; p=none; rua=mailto:you@yourdomain.com</code>, then tighten the policy over a few weeks.</li><li><strong>No DKIM:</strong> turn on DKIM signing in your email provider&#x27;s admin centre and publish the records it gives you.</li></ul>
+<p>Records take anywhere from a few minutes to a few hours to update after you change them at your DNS host.</p></article>
+  <h2 style="margin-top:1.8em">Questions</h2>
+  <div class="faq"><details><summary>Is this free?</summary><p>Yes. Check as many domains as you like, within a small per-minute limit to prevent abuse. No sign-up needed.</p></details><details><summary>Do you store the domains I check?</summary><p>No. The lookup reads public DNS records and nothing about the domain or you is saved.</p></details><details><summary>Why does it say no DKIM key was found when I have DKIM?</summary><p>DKIM keys live under a selector name that each email provider chooses. We check the most common ones, including Google Workspace (google) and Microsoft 365 (selector1 and selector2). If yours uses a custom selector, confirm DKIM signing is turned on in your email provider&#x27;s admin settings.</p></details><details><summary>What is a good DMARC policy?</summary><p>Start with p=none and a rua= address so you receive reports. Once the reports show only your real mail services passing, move to p=quarantine, then p=reject.</p></details><details><summary>Which email providers does it work with?</summary><p>Any. It reads the DNS records for the domain, so it works for Microsoft 365, Google Workspace, Zoho, GoDaddy, Namecheap and self-hosted mail.</p></details></div>
+  <div class="cta-box"><h2>Keep an eye on everything that expires</h2><p>Domains, SSL certificates, licences, warranties and contracts, with email reminders before each one. Free for up to 25 items, including 3 domains or SSL certificates.</p>
+<a class="btn primary" href="/app?signup=1">Start free, no card needed</a></div>
+</main><script>
+(function(){
+  var f = document.getElementById('check-form'), box = document.getElementById('result'), btn = f.querySelector('button');
+  function e(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+  var ICON = { ok: '✅', warn: '⚠️', bad: '❌' }, WORD = { ok: 'Good', warn: 'Needs attention', bad: 'Problem' };
+  function section(title, part, extra){
+    return '<div class="ec-part ec-' + part.status + '"><div class="ec-head"><span>' + ICON[part.status] + '</span><strong>' + title + '</strong><span class="ec-word">' + WORD[part.status] + '</span></div>' +
+      (part.record ? '<code class="ec-rec">' + e(part.record) + '</code>' : '') +
+      '<ul>' + part.notes.map(function(n){ return '<li>' + e(n) + '</li>'; }).join('') + '</ul>' + (extra || '') + '</div>';
+  }
+  function run(domain){
+    btn.disabled = true; btn.textContent = 'Checking...';
+    box.className = 'result show'; box.innerHTML = '<p class="muted">Looking up DNS records...</p>';
+    fetch('/api/email-check?domain=' + encodeURIComponent(domain))
+      .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+      .then(function(res){
+        var j = res.j;
+        if (!res.ok) { box.className = 'result show err'; box.innerHTML = '<strong>Could not check that.</strong><p>' + e(j.error || 'Please try again.') + '</p>'; if (window.rwBeacon) window.rwBeacon('tool', 'email:err'); return; }
+        var cls = { A: 'ok', B: 'ok', C: 'warn', D: 'bad', F: 'bad' }[j.grade];
+        box.className = 'result show ' + cls;
+        box.innerHTML = '<div class="ec-top"><div class="ec-grade">' + j.grade + '</div><div><div class="muted small">' + e(j.domain) + (j.mx.provider ? ' · ' + e(j.mx.provider) : '') + '</div>' +
+          '<div class="big" style="font-size:1.3rem">' + ({ A: 'Well protected', B: 'Mostly protected', C: 'Partly protected', D: 'Poorly protected', F: 'Not protected' }[j.grade]) + '</div></div></div>' +
+          section('SPF', j.spf, j.spf.lookups != null ? '<p class="small muted">DNS lookups used: ' + j.spf.lookups + ' of 10</p>' : '') +
+          section('DMARC', j.dmarc) + section('DKIM', j.dkim) + section('Mail servers (MX)', j.mx) +
+          '<p style="margin:16px 0 0"><a class="btn primary" href="/app?signup=1">Track your domains and certificates free</a></p>' +
+          '<p class="small muted" style="margin:8px 0 0">RenewalWatch emails you before domains, SSL certificates, licences and warranties expire. Free for up to 25 items.</p>';
+        if (window.rwTrack) window.rwTrack('tool_check', { tool: 'email', result: j.grade });
+        if (window.rwBeacon) window.rwBeacon('tool', 'email:' + cls);
+        history.replaceState(null, '', location.pathname + '?domain=' + encodeURIComponent(j.domain));
+      })
+      .catch(function(){ box.className = 'result show err'; box.innerHTML = '<strong>Network error.</strong><p>Please try again in a moment.</p>'; })
+      .finally(function(){ btn.disabled = false; btn.textContent = 'Check'; });
+  }
+  f.addEventListener('submit', function(ev){ ev.preventDefault(); var d = f.host.value.trim(); if (d) run(d); });
+  var q = new URLSearchParams(location.search).get('domain'); if (q) { f.host.value = q; run(q); }
+})();
+</script>
+<footer class="site-footer">
+  © <span id="yr"></span> RenewalWatch · Made in Canada 🇨🇦 · <a href="/tools">Free tools</a> · <a href="/blog">Blog</a> · <a href="/compare">Compare</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+  <div style="margin-top:12px"><a href="https://www.saashub.com/renewalwatch-ca?utm_source=badge&amp;utm_campaign=badge&amp;utm_content=renewalwatch-ca&amp;badge_variant=color&amp;badge_kind=approved" target="_blank" rel="noopener"><img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="RenewalWatch.ca badge" style="max-width: 150px;" loading="lazy"></a></div>
+</footer>
+<script type="module">
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  try { if (!localStorage.getItem('rw_src')) { const q = new URLSearchParams(location.search); const r = document.referrer; localStorage.setItem('rw_src', JSON.stringify({ ref: r && !r.includes(location.host) ? r.slice(0, 200) : '', landing: location.pathname, utm: [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join(' / ') })); } } catch (e) {}
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  fetch('/api/config').then(r => r.json()).then(async c => {
+    if (!c.gaMeasurementId) return;
+    const ga = await import('/assets/analytics.js');
+    ga.initAnalytics(c.gaMeasurementId);
+    window.rwTrack = ga.track;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a.btn, a.post-card, .cta-box a');
+      if (a) ga.track('site_click', { label: (a.textContent || '').trim().slice(0, 60), page: location.pathname });
+    });
+  }).catch(() => {});
+</script>
+</body>
+</html>

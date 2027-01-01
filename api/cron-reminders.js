@@ -123,6 +123,7 @@ async function sendEmail({ workspaceName, to, lines }) {
     </table>
     <p style="margin-top:20px"><a href="${appUrl}/app" style="background:#0f766e;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none">Open RenewalWatch</a></p>
     <p style="font-size:12px;color:#6b7280">You get this because you're on the ${esc(workspaceName)} workspace. Change reminder settings in the app.</p>
+    <p style="font-size:12px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:10px">Sent by <a href="https://www.renewalwatch.ca/?utm_source=reminder_email&amp;utm_medium=email" style="color:#0f766e">RenewalWatch</a>, the free renewal tracker for small IT teams. Know someone who'd find it useful? Forward this email.</p>
   </div>`;
 
   const res = await fetch('https://api.resend.com/emails', {

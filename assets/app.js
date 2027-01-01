@@ -134,6 +134,7 @@ function renderAuth(tab = 'signin', message = '', isErr = false) {
       <button data-action="auth-tab" data-tab="signup" class="${tab === 'signup' ? 'active' : ''}">Create account</button>
     </div>
     ${message ? `<div class="msg ${isErr ? 'err' : 'ok'}">${esc(message)}</div>` : ''}
+    ${!message && location.hash.startsWith('#item/') ? `<div class="msg ok">You scanned an equipment label. This item is tracked with RenewalWatch. If it belongs to your company, sign in to see its details. Want the same for your own equipment? Create a free account.</div>` : ''}
     ${tab !== 'forgot' ? `<button type="button" class="btn google-btn" data-action="google-signin">
         <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
         ${tab === 'signup' ? 'Sign up with Google' : 'Continue with Google'}</button>
@@ -330,6 +331,7 @@ function viewDashboard() {
       <div class="stat blue"><div class="num">${due90.length}</div><div class="lbl">Due in 31–90 days</div></div>
       <div class="stat"><div class="num">${isPro() ? open.length : state.items.length}${isPro() ? '' : `<span class="muted" style="font-size:16px"> / ${FREE_ITEM_LIMIT}</span>`}</div><div class="lbl">Items tracked</div></div>
     </div>
+    ${shareNudge()}
     <div class="card">
       <h2>Coming up in the next 90 days</h2>
       ${upcoming.length ? `<div class="table-wrap"><table>
@@ -1043,6 +1045,7 @@ function viewSettings() {
     ${m365Card(pro, owner)}
     ${chatCard(pro, owner)}
     ${installCard()}
+    ${shareCard()}
     ${calendarCard(pro, owner)}
     <div class="card"><h2>Import and export</h2>
       <div class="chip-row"><button class="btn" data-action="export-csv">Export all items (CSV)</button>
@@ -1123,6 +1126,32 @@ function handleM365Return() {
   history.replaceState(null, '', location.pathname + location.hash);
   if (st === 'ok') { track('m365_connected'); toast(`Microsoft 365 connected. ${params.get('msg') || ''}`); }
   else toast(`Microsoft 365 wasn't connected: ${params.get('msg') || 'please try again.'}`, true);
+}
+
+const SHARE_URL = 'https://www.renewalwatch.ca/?utm_source=share&utm_medium=referral';
+const SHARE_TEXT = 'I use RenewalWatch to keep track of warranties, licences, domains, SSL certificates and contracts. It emails you before anything expires, and it\'s free for small teams.';
+function shareButtons() {
+  const mail = `mailto:?subject=${encodeURIComponent('A free tool for tracking IT renewals')}&body=${encodeURIComponent(SHARE_TEXT + '\n\n' + SHARE_URL)}`;
+  const li = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SHARE_URL)}`;
+  return `<div class="chip-row">
+      <button class="btn" data-action="share-native">Share</button>
+      <a class="btn" href="${mail}" data-action="share-email">Email it</a>
+      <a class="btn" href="${li}" target="_blank" rel="noopener" data-action="share-linkedin">Post on LinkedIn</a>
+      <button class="btn" data-action="share-copy">Copy link</button></div>`;
+}
+function shareCard() {
+  return `<div class="card"><h2>Tell another IT person</h2>
+    <p class="small muted">Know someone who juggles renewals in a spreadsheet? RenewalWatch is free for small teams, and a recommendation from you goes a long way.</p>
+    ${shareButtons()}</div>`;
+}
+function shareNudge() {
+  let hidden = false; try { hidden = localStorage.getItem('rw_share_nudge') === 'no'; } catch {}
+  if (hidden || state.items.length < 5) return '';
+  return `<div class="card share-nudge"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+      <div><h2 style="margin-bottom:4px">Finding RenewalWatch useful?</h2>
+      <p class="small muted" style="margin:0 0 10px">Pass it on to another IT person. It's free for small teams.</p></div>
+      <button class="btn small" data-action="share-dismiss" aria-label="Dismiss">✕</button></div>
+    ${shareButtons()}</div>`;
 }
 
 function installCard() {
@@ -1306,7 +1335,7 @@ async function importCsv(file) {
 // ---------------- events ----------------
 // Button clicks reported to Google Analytics (action name only, never what was typed).
 const TRACKED_ACTIONS = ['new-item', 'edit-item', 'renew', 'upgrade', 'manage-billing', 'export-csv', 'csv-template', 'offboard',
-  'print-label', 'print-labels', 'check-now', 'copy-cal', 'reset-cal', 'install-app', 'open-file', 'toggle-person', 'signout', 'm365-connect', 'm365-sync', 'chat-test'];
+  'print-label', 'print-labels', 'check-now', 'copy-cal', 'reset-cal', 'install-app', 'open-file', 'toggle-person', 'signout', 'm365-connect', 'm365-sync', 'chat-test', 'share-native', 'share-copy', 'share-email', 'share-linkedin'];
 // Only close a form when the press both starts and ends on the dark background.
 // (Selecting text in a field and letting go outside the form used to close it.)
 let pressedOnBackdrop = false;
@@ -1343,6 +1372,21 @@ document.addEventListener('click', async e => {
     case 'print-labels': return printLabels(filteredItems());
     case 'open-file': return openAttachment(el.dataset.name);
     case 'delete-file': return deleteAttachment(el.dataset.name);
+    case 'share-native': {
+      if (navigator.share) { try { await navigator.share({ title: 'RenewalWatch', text: SHARE_TEXT, url: SHARE_URL }); } catch {} return; }
+      try { await navigator.clipboard.writeText(SHARE_URL); toast('Link copied. Paste it anywhere to share.'); } catch { toast(SHARE_URL); }
+      return;
+    }
+    case 'share-email': { location.href = el.getAttribute('href'); return; }
+    case 'share-linkedin': { window.open(el.getAttribute('href'), '_blank', 'noopener'); return; }
+    case 'share-copy': {
+      try { await navigator.clipboard.writeText(SHARE_TEXT + ' ' + SHARE_URL); toast('Copied. Paste it into an email, chat or post.'); } catch { toast(SHARE_URL); }
+      return;
+    }
+    case 'share-dismiss': {
+      try { localStorage.setItem('rw_share_nudge', 'no'); } catch {}
+      render(); return;
+    }
     case 'copy-cal': {
       const input = document.getElementById('cal-url');
       try { await navigator.clipboard.writeText(input.value); } catch { input.select(); document.execCommand('copy'); }

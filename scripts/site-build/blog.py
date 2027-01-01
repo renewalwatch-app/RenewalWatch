@@ -40,7 +40,7 @@ page('/blog', 'RenewalWatch Blog: IT Asset, License and Renewal Tips for Small B
 # sitemap
 today = datetime.date.today().isoformat()
 urls = [('/', '1.0', 'weekly'), ('/tools', '0.8', 'monthly'), ('/tools/ssl-certificate-checker', '0.9', 'monthly'),
-        ('/tools/domain-expiry-checker', '0.9', 'monthly'), ('/blog', '0.8', 'weekly')]
+        ('/tools/domain-expiry-checker', '0.9', 'monthly'), ('/tools/email-security-checker', '0.9', 'monthly'), ('/blog', '0.8', 'weekly')]
 urls += [(f'/blog/{p["slug"]}', '0.7', 'monthly') for p in POSTS]
 urls += [('/compare', '0.7', 'monthly'), ('/compare/renewalwatch-vs-snipe-it', '0.8', 'monthly'), ('/compare/renewalwatch-vs-spreadsheets', '0.8', 'monthly')]
 urls += [('/privacy', '0.3', 'yearly'), ('/terms', '0.3', 'yearly')]
