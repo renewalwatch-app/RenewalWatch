@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Set Up SPF, DKIM and DMARC for a Small Business (Plain English Guide) | RenewalWatch</title>
+  <meta name="description" content="A plain English guide to SPF, DKIM and DMARC for small businesses on Microsoft 365 or Google Workspace, with example records and a free checker.">
+  <link rel="canonical" href="https://www.renewalwatch.ca/blog/how-to-set-up-spf-dkim-dmarc">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RenewalWatch">
+  <meta property="og:url" content="https://www.renewalwatch.ca/blog/how-to-set-up-spf-dkim-dmarc">
+  <meta property="og:title" content="How to Set Up SPF, DKIM and DMARC for a Small Business (Plain English Guide) | RenewalWatch">
+  <meta property="og:description" content="A plain English guide to SPF, DKIM and DMARC for small businesses on Microsoft 365 or Google Workspace, with example records and a free checker.">
+  <meta property="og:image" content="https://www.renewalwatch.ca/assets/og-image.png?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/site.css?v=2">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Set Up SPF, DKIM and DMARC for a Small Business", "description": "A plain English guide to SPF, DKIM and DMARC for small businesses on Microsoft 365 or Google Workspace, with example records and a free checker.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "mainEntityOfPage": "https://www.renewalwatch.ca/blog/how-to-set-up-spf-dkim-dmarc", "image": "https://www.renewalwatch.ca/assets/og-image.png?v=2", "author": {"@type": "Organization", "name": "RenewalWatch", "url": "https://www.renewalwatch.ca"}, "publisher": {"@type": "Organization", "name": "RenewalWatch", "logo": {"@type": "ImageObject", "url": "https://www.renewalwatch.ca/assets/icon-512.png"}}}</script>
+  
+  <script src="/assets/track.js" defer></script>
+</head>
+<body>
+<nav class="lp-nav">
+  <a class="logo" href="/"><img class="logo-mark" src="/assets/favicon.svg?v=2" alt="" width="26" height="26">RenewalWatch</a>
+  <div class="lp-links"><a class="plain" href="/tools">Free tools</a><a class="plain" href="/blog">Blog</a>
+    <a class="btn" href="/app">Sign in</a><a class="btn primary" href="/app?signup=1">Start free</a></div>
+</nav>
+<main class="page">
+  <div class="breadcrumb"><a href="/blog">Blog</a></div>
+  <article class="article">
+    <h1>How to Set Up SPF, DKIM and DMARC for a Small Business</h1>
+    <p class="meta">By the RenewalWatch team · January 1, 2027</p>
+    <p>If your invoices land in junk, or someone has sent fake emails that look like they came from your domain, the fix is almost always three DNS records: SPF, DKIM and DMARC. They sound technical, but each one is a single line of text you add where your domain&#x27;s DNS is managed.</p>
+<div class="callout"><strong>Check your domain first.</strong> Our free <a href="/tools/email-security-checker">email security checker</a> looks up all three records, plus your mail provider, and gives you a grade from A to F in a few seconds. No sign-up needed.</div>
+<h2 id="why-this-matters-now">Why this matters now</h2>
+<p>Gmail and Yahoo started requiring authentication from bulk senders in February 2024, and Microsoft followed for Outlook.com, Hotmail and Live addresses in May 2025. Their rules target senders of more than 5,000 messages a day, but the filters treat everyone better when these records are in place. A small business with no DMARC record is also much easier to impersonate.</p>
+<h2 id="spf-who-is-allowed-to-send-as-you">SPF: who is allowed to send as you</h2>
+<p>SPF is a TXT record on your domain that lists the services allowed to send email using your address. Receiving servers check it and get suspicious when mail comes from somewhere not on the list.</p>
+<ul><li><strong>Microsoft 365:</strong> <code>v=spf1 include:spf.protection.outlook.com -all</code></li><li><strong>Google Workspace:</strong> <code>v=spf1 include:_spf.google.com ~all</code></li></ul>
+<p>If other services send as you (a newsletter tool, your accounting software, a website contact form), add their <code>include:</code> too. Two rules trip people up:</p>
+<ol><li><strong>Only one SPF record per domain.</strong> Two records starting with <code>v=spf1</code> break both. Merge them into one.</li><li><strong>No more than 10 DNS lookups.</strong> Every <code>include:</code> counts, and so do the includes inside it. Go over 10 and SPF fails. The checker counts this for you.</li></ol>
+<p>End the record with <code>-all</code> (reject anything not listed) or <code>~all</code> (mark it as suspicious). Never use <code>+all</code>, which allows anyone.</p>
+<h2 id="dkim-a-signature-on-every-email">DKIM: a signature on every email</h2>
+<p>DKIM adds a hidden signature to each message, and publishes the key to check it in your DNS. If the message is changed on the way, or was never sent by you, the signature does not match.</p>
+<ul><li><strong>Microsoft 365:</strong> in the Defender portal, go to Email authentication settings, choose DKIM, pick your domain and follow the steps. Microsoft gives you two CNAME records (<code>selector1._domainkey</code> and <code>selector2._domainkey</code>) to add, then you switch signing on.</li><li><strong>Google Workspace:</strong> in the Admin console, go to Apps, Google Workspace, Gmail, Authenticate email. Generate a key, add the TXT record it shows you (usually <code>google._domainkey</code>), then click Start authentication.</li></ul>
+<p>Newsletter and marketing tools have their own DKIM records too. Add those as well.</p>
+<h2 id="dmarc-what-to-do-when-checks-fail">DMARC: what to do when checks fail</h2>
+<p>DMARC ties SPF and DKIM to the address people actually see in the From line, tells receivers what to do when a message fails, and sends you reports. It is a TXT record at <code>_dmarc.yourdomain.ca</code>.</p>
+<p>Start in monitoring mode:</p>
+<p><code>v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.ca</code></p>
+<p><code>p=none</code> changes nothing about delivery. It just starts the reports flowing to the address in <code>rua</code>, so you can see who is sending as you. After two to four weeks, once every real service shows as passing, move up:</p>
+<ol><li><code>p=quarantine</code> sends failing mail to junk.</li><li><code>p=reject</code> blocks it completely. This is the goal, and it is what stops people impersonating your domain.</li></ol>
+<p>The reports arrive as zipped XML files that are hard to read. A free DMARC report service will turn them into something readable.</p>
+<h2 id="the-safe-order">The safe order</h2>
+<ol><li>List every service that sends email as your domain.</li><li>Set up one SPF record that includes all of them.</li><li>Turn on DKIM for your main mail provider and each other service.</li><li>Add DMARC with <code>p=none</code> and watch the reports.</li><li>Move to <code>quarantine</code>, then <code>reject</code>.</li><li>Run the <a href="/tools/email-security-checker">checker</a> again to confirm an A.</li></ol>
+<h2 id="don-t-forget-the-domain-itself">Don&#x27;t forget the domain itself</h2>
+<p>All of this sits on your domain, so none of it matters if the domain lapses. Check your renewal date with the free <a href="/tools/domain-expiry-checker">domain expiry checker</a>, or add the domain to <a href="/">RenewalWatch</a> and we&#x27;ll email you 30 and 7 days before it expires. The free plan includes up to 3 domains or SSL certificates.</p>
+  </article>
+  <div class="cta-box"><h2>Never miss an IT renewal</h2><p>RenewalWatch tracks warranties, licences, domains, certificates and contracts, and emails you before anything expires. Free for up to 25 items, including 3 domains or SSL certificates. Pro ($12/month) adds software, contracts, Teams and Slack alerts and more.</p>
+<a class="btn primary" href="/app?signup=1">Start free, no card needed</a></div>
+  <h2 style="margin-top:30px">More from the blog</h2>
+  <div class="post-list"><a class="post-card" href="/blog/ssl-certificate-validity-200-days"><h2>SSL Certificates Now Last 200 Days. Here Is What Changes Next</h2><p>The 398 day certificate is gone. The schedule for 200, 100 and 47 day certificates, what it means if you renew by hand, and how to keep up.</p></a><a class="post-card" href="/blog/windows-server-2016-end-of-support"><h2>Windows Server 2016 End of Support: January 12, 2027</h2><p>The last regular security update for Windows Server 2016 is January 2027. What that means, the three real options, and how to find every affected server.</p></a><a class="post-card" href="/blog/microsoft-end-of-support-dates-2027"><h2>Microsoft End of Support Dates in 2027</h2><p>The Microsoft products that lose support in 2027, grouped by date, with a note on what each one means for a small business.</p></a></div>
+</main>
+<footer class="site-footer">
+  © <span id="yr"></span> RenewalWatch · Made in Canada 🇨🇦 · <a href="/tools">Free tools</a> · <a href="/blog">Blog</a> · <a href="/compare">Compare</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+  <div style="margin-top:12px"><a href="https://www.saashub.com/renewalwatch-ca?utm_source=badge&amp;utm_campaign=badge&amp;utm_content=renewalwatch-ca&amp;badge_variant=color&amp;badge_kind=approved" target="_blank" rel="noopener"><img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="RenewalWatch.ca badge" style="max-width: 150px;" loading="lazy"></a></div>
+</footer>
+<script type="module">
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  try { if (!localStorage.getItem('rw_src')) { const q = new URLSearchParams(location.search); const r = document.referrer; localStorage.setItem('rw_src', JSON.stringify({ ref: r && !r.includes(location.host) ? r.slice(0, 200) : '', landing: location.pathname, utm: [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join(' / ') })); } } catch (e) {}
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  fetch('/api/config').then(r => r.json()).then(async c => {
+    if (!c.gaMeasurementId) return;
+    const ga = await import('/assets/analytics.js');
+    ga.initAnalytics(c.gaMeasurementId);
+    window.rwTrack = ga.track;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a.btn, a.post-card, .cta-box a');
+      if (a) ga.track('site_click', { label: (a.textContent || '').trim().slice(0, 60), page: location.pathname });
+    });
+  }).catch(() => {});
+</script>
+</body>
+</html>

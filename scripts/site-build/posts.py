@@ -236,3 +236,6 @@ When someone leaves, IT access is the thing most likely to be half-done. Account
 Offboarding is fast when you already know what someone has. [RenewalWatch](/) keeps every device and licence assigned to a person, so you can open the People tab, see exactly what they hold, and reassign it in a few clicks, with a history of who had what. The People tab is part of Pro ($12/month); you can start with a free account.
 '''),
 ]
+
+from posts_2027 import NEW as _NEW
+POSTS = _NEW + POSTS

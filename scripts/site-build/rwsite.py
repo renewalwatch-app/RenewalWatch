@@ -19,7 +19,7 @@ def md(text):
         if not block: return
         if kind == 'ul': out.append('<ul>' + ''.join(f'<li>{inline(x)}</li>' for x in block) + '</ul>')
         elif kind == 'ol': out.append('<ol>' + ''.join(f'<li>{inline(x)}</li>' for x in block) + '</ol>')
-        elif kind == 'check': out.append('<ul class="checklist">' + ''.join(f'<li><label><input type="checkbox"> {inline(x)}</label></li>' for x in block) + '</ul>')
+        elif kind == 'check': out.append('<ul class="checklist">' + ''.join(f'<li><label><input type="checkbox"><span>{inline(x)}</span></label></li>' for x in block) + '</ul>')
         elif kind == 'note': out.append(f'<div class="callout">{inline(" ".join(block))}</div>')
         else: out.append(f'<p>{inline(" ".join(block))}</p>')
         block, kind = [], None
@@ -56,7 +56,8 @@ CSS = '''
 .callout { background: var(--brand-soft); border-left: 4px solid var(--brand); padding: 14px 16px; border-radius: 8px; margin: 18px 0; line-height: 1.6; }
 .checklist { list-style: none; padding-left: 0; }
 .checklist label { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 1.05rem; color: #1e293b; cursor: pointer; }
-.checklist input { margin-top: 6px; }
+.checklist input { margin-top: 6px; flex: none; }
+.post code, article code { overflow-wrap: anywhere; word-break: break-word; }
 .cta-box { background: var(--ink); color: #fff; border-radius: 14px; padding: 24px; margin: 36px 0 10px; }
 .cta-box h2 { color: #fff; margin: 0 0 6px; font-size: 1.35rem; }
 .cta-box p { color: #cbd5e1; margin: 0 0 14px; }
@@ -131,7 +132,7 @@ def page(path, title, description, body, extra_head='', og_type='website', jsonl
   <meta property="og:image" content="{SITE}/assets/og-image.png?v=2">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/styles.css">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=2">
   {ld}
   {extra_head}
   <script src="/assets/track.js" defer></script>
