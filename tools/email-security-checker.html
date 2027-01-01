@@ -67,7 +67,7 @@
   function run(domain){
     btn.disabled = true; btn.textContent = 'Checking...';
     box.className = 'result show'; box.innerHTML = '<p class="muted">Looking up DNS records...</p>';
-    fetch('/api/email-check?domain=' + encodeURIComponent(domain))
+    fetch('/api/public-check?type=email&domain=' + encodeURIComponent(domain))
       .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
       .then(function(res){
         var j = res.j;

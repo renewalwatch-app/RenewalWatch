@@ -1,5 +1,6 @@
 import { json } from './_lib.js';
 import { lookup, cleanHost } from './_expiry.js';
+import { GET as emailCheck } from './_email.js';
 
 // Free public SSL / domain expiry checker used by the /tools pages. No sign-in needed.
 // Abuse protection: per-visitor rate limit, short in-memory cache, and CDN caching of identical requests.
@@ -10,6 +11,7 @@ const LIMIT = 15, WINDOW_MS = 60_000, CACHE_MS = 30 * 60_000;
 export async function GET(request) {
   const url = new URL(request.url);
   const type = url.searchParams.get('type');
+  if (type === 'email') return emailCheck(request);
   const host = cleanHost(url.searchParams.get('host'));
   if (!['ssl', 'domain'].includes(type) || !host) return json({ error: 'Enter a website or domain to check.' }, 400);
 
